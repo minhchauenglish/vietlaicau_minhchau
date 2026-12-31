@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện tập Viết lại câu - Format Hải Phòng | Học Viện Minh Châu</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+    <!-- Header cố định kèm nhận diện thương hiệu -->
+    <header class="bg-gradient-to-r from-indigo-700 to-purple-800 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="bg-yellow-400 text-indigo-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
+                        🎓 Học Viện Minh Châu
+                    </span>
+                    <a href="tel:0976311398" class="text-xs font-bold text-yellow-200 hover:text-white transition flex items-center gap-1">
+                        <span>📞</span> Hotline: 0976.311.398
+                    </a>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight">ÔN THI VÀO 10 - HẢI PHÒNG</h1>
+                <p class="text-indigo-100 text-xs sm:text-sm">Chuyên đề Viết lại câu (Sentence Transformation • 26 đề x 10 câu = 260 câu)</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <div id="student-badge" class="hidden bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-lg text-sm font-medium border border-white/20">
+                    👤 <span id="display-name" class="font-bold text-yellow-300"></span>
+                </div>
+                <div id="timer-badge" class="hidden bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-lg text-sm font-bold border border-white/30 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="timer-display">15:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Hộp thông báo tùy chỉnh -->
+        <div id="toast-message" class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-600 text-white px-5 py-3 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2 transition-all duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span id="toast-text">Vui lòng điền thông tin!</span>
+        </div>
+
+        <!-- Màn hình 1: Nhập thông tin & Chọn đề -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 max-w-xl mx-auto mt-4">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
+                    <span>🎓</span> HỌC VIỆN MINH CHÂU • Hotline: 0976.311.398
+                </div>
+                <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+                    ✍️
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">Luyện Tập Viết Lại Câu</h2>
+                <p class="text-slate-500 mt-2 text-sm">
+                    Bao gồm 260 câu viết lại câu tự luận bám sát chương trình THCS sách <b>Global Success</b> và cấu trúc đề thi vào lớp 10 Hải Phòng: <i>Bị động, Gián tiếp, Câu điều kiện, Câu ước, Mệnh đề quan hệ, So sánh, Liên từ, Used to, Spend/Take...</i>
+                </p>
+            </div>
+
+            <form id="start-form" class="space-y-4">
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên học sinh <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" required>
+                </div>
+                <div>
+                    <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Lớp / Trường (Không bắt buộc)</label>
+                    <input type="text" id="student-class" placeholder="Ví dụ: 9A1 - THCS Lê Lợi" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+                <div>
+                    <label for="set-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Chọn đề luyện tập (10 câu / đề)</label>
+                    <select id="set-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-white font-medium text-slate-800">
+                        <option value="1">Đề 1: Câu 1–10 (Cơ bản & Trọng tâm • 15 phút)</option>
+                        <option value="2">Đề 2: Câu 11–20 (Nâng cao & Biến đổi thì • 15 phút)</option>
+                        <option value="3">Đề 3: Câu 21–30 (Cấu trúc đặc biệt • 15 phút)</option>
+                        <option value="4">Đề 4: Câu 31–40 (Tổng hợp đề thi Hải Phòng • 15 phút)</option>
+                        <option value="5">Đề 5: Câu 41–50 (Nâng cao & Đảo ngữ • 15 phút)</option>
+                        <option value="6">Đề 6: Câu 51–60 (Tổng hợp bẫy đề thi 10 • 15 phút)</option>
+                        <option value="7">Đề 7: Câu 61–70 (Dạng bài tủ thi vào 10 • 15 phút)</option>
+                        <option value="8">Đề 8: Câu 71–80 (Chuyên sâu & Đảo ngữ nâng cao • 15 phút)</option>
+                        <option value="9">Đề 9: Câu 81–90 (Tường thuật & Bị động đặc biệt • 15 phút)</option>
+                        <option value="10">Đề 10: Câu 91–100 (Tổng hợp bứt phá điểm 9–10 • 15 phút)</option>
+                        <option value="11">Đề 11: Câu 101–110 (Tường thuật, Giới từ & Đảo ngữ • 15 phút)</option>
+                        <option value="12">Đề 12: Câu 111–120 (Chuyên sâu bứt phá thủ khoa • 15 phút)</option>
+                        <option value="13">Đề 13: Câu 121–130 (Dạng đề quen thuộc Hải Phòng 1 • 15 phút)</option>
+                        <option value="14">Đề 14: Câu 131–140 (Dạng đề quen thuộc Hải Phòng 2 • 15 phút)</option>
+                        <option value="15">Đề 15: Câu 141–150 (Dạng cơ bản format 2026 - Phần 1 • 15 phút)</option>
+                        <option value="16">Đề 16: Câu 151–160 (Dạng cơ bản format 2026 - Phần 2 • 15 phút)</option>
+                        <option value="17">Đề 17: Câu 161–170 (Dạng cơ bản format 2026 - Phần 3 • 15 phút)</option>
+                        <option value="18">Đề 18: Câu 171–180 (Dạng cơ bản format 2026 - Phần 4 • 15 phút)</option>
+                        <option value="19">Đề 19: Câu 181–190 (Dạng cơ bản tổng hợp - Phần 5 • 15 phút)</option>
+                        <option value="20">Đề 20: Câu 191–200 (Dạng cơ bản tổng hợp - Phần 6 • 15 phút)</option>
+                        <option value="21">Đề 21: Câu 201–210 (Câu chẻ, Neither...nor, Had better • 15 phút)</option>
+                        <option value="22">Đề 22: Câu 211–220 (Mục đích, Instead of, Find/Make • 15 phút)</option>
+                        <option value="23">Đề 23: Câu 221–230 (Global Success 6–9 quen thuộc 1 • 15 phút)</option>
+                        <option value="24">Đề 24: Câu 231–240 (Global Success 6–9 quen thuộc 2 • 15 phút)</option>
+                        <option value="25">Đề 25: Câu 241–250 (Global Success 6–9 tổng kết 1 • 15 phút)</option>
+                        <option value="26">Đề 26: Câu 251–260 (Global Success 6–9 tổng kết 2 • 15 phút)</option>
+                        <option value="all">Làm tổng hợp cả 26 đề (260 câu • 390 phút)</option>
+                    </select>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tùy chọn làm bài</p>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="timer-toggle" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" checked>
+                        <span>Bật đồng hồ đếm ngược tự động theo số câu</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700 font-medium">
+                        <input type="checkbox" id="hint-toggle" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" checked>
+                        <span>Hiển thị nhãn chuyên đề ngữ pháp gợi ý</span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] mt-2">
+                    Bắt đầu làm bài
+                </button>
+                <button type="button" id="export-word-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                    <span>📄</span> Tải file Word (.doc) - 26 đề (260 câu + Đáp án chi tiết)
+                </button>
+            </form>
+        </section>
+
+        <!-- Màn hình 2: Khu vực làm bài & Kết quả -->
+        <section id="quiz-screen" class="hidden space-y-6">
+
+            <!-- Bảng tổng kết điểm -->
+            <div id="result-card" class="hidden bg-white rounded-2xl shadow-lg border-2 border-indigo-500 p-6 sm:p-8 text-center">
+                <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 mb-1">Kết quả bài làm</p>
+                <h2 id="result-student-info" class="text-xl sm:text-2xl font-bold text-slate-800 mb-4"></h2>
+
+                <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-indigo-50 border-4 border-indigo-500 mb-4">
+                    <div>
+                        <span id="score-number" class="text-4xl font-extrabold text-indigo-700">0</span>
+                        <span class="text-xl font-bold text-slate-400">/10</span>
+                    </div>
+                </div>
+
+                <p id="score-detail" class="text-slate-600 font-medium mb-2"></p>
+                <p id="score-comment" class="text-sm font-semibold text-purple-800 bg-purple-50 inline-block px-4 py-1.5 rounded-full mb-6"></p>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="retry-btn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-6 py-2.5 rounded-xl shadow transition">
+                        Làm lại bài này
+                    </button>
+                    <button id="new-student-btn" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-6 py-2.5 rounded-xl shadow-sm transition">
+                        Đổi tên / Chọn đề khác
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách câu hỏi tự luận -->
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- Thanh nộp bài -->
+            <div id="submit-container" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 sticky bottom-4 z-20">
+                <div class="text-sm font-medium text-slate-600">
+                    Đã điền: <span id="answered-count" class="font-bold text-indigo-700">0</span> / <span id="total-questions-count">10</span> câu
+                </div>
+                <button id="submit-btn" type="button" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.98]">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer kèm nhận diện Học Viện Minh Châu -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-auto space-y-1">
+        <p class="font-bold text-indigo-800 text-sm">HỌC VIỆN MINH CHÂU</p>
+        <p>Hotline tư vấn & hỗ trợ: <a href="tel:0976311398" class="font-bold text-indigo-700 hover:underline">0976.311.398</a></p>
+        <p class="text-slate-400">Bộ đề ôn thi tuyển sinh vào lớp 10 Hải Phòng - Chuyên đề Viết lại câu THCS</p>
+    </footer>
+
+    <script>
+        // Dữ liệu 240 câu hỏi Viết lại câu chuẩn format Hải Phòng (24 đề x 10 câu)
+        const allQuestions = [
+            // ĐỀ 1: CƠ BẢN & TRỌNG TÂM (Câu 1–10)
+            {
+                id: 1, set: 1, topic: "Quá khứ đơn ↔ HTHT",
+                original: "They started learning English five years ago.",
+                prefix: "They have",
+                answers: ["learned English for five years", "learnt English for five years", "been learning English for five years"],
+                explanation: "Cấu trúc: S + started/began + V-ing + khoảng thời gian + ago ⇔ S + have/has + V3/ed + for + khoảng thời gian."
+            },
+            {
+                id: 2, set: 1, topic: "Câu ước (Wish)",
+                original: "I don't have enough money to buy that new laptop.",
+                prefix: "I wish",
+                answers: ["I had enough money to buy that new laptop"],
+                explanation: "Câu ước ở hiện tại trái với sự thật: S + wish(es) + S + V2/ed (don't have → had)."
+            },
+            {
+                id: 3, set: 1, topic: "Câu bị động",
+                original: "People speak English all over the world.",
+                prefix: "English",
+                answers: ["is spoken all over the world"],
+                explanation: "Bị động thì hiện tại đơn: O + am/is/are + V3/ed (+ by O nếu cần thiết; bỏ 'by people')."
+            },
+            {
+                id: 4, set: 1, topic: "Câu gián tiếp",
+                original: "\"I will visit Ha Long Bay tomorrow,\" said Nam.",
+                prefix: "Nam said that",
+                answers: ["he would visit Ha Long Bay the next day", "he would visit Ha Long Bay the following day"],
+                explanation: "Đổi đại từ 'I' → 'he', lùi thì 'will visit' → 'would visit', đổi trạng từ 'tomorrow' → 'the next day / the following day'."
+            },
+            {
+                id: 5, set: 1, topic: "Câu điều kiện loại 2",
+                original: "Because he doesn't study hard, he fails the exam.",
+                prefix: "If he",
+                answers: ["studied hard, he wouldn't fail the exam", "studied hard, he would not fail the exam"],
+                explanation: "Câu điều kiện loại 2 giả định trái với hiện tại: If + S + V2/ed, S + would + V."
+            },
+            {
+                id: 6, set: 1, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although it rained heavily, they went to the stadium.",
+                prefix: "Despite",
+                answers: ["the heavy rain, they went to the stadium", "raining heavily, they went to the stadium"],
+                explanation: "Although + S + V ⇔ Despite / In spite of + Noun phrase / V-ing (it rained heavily → the heavy rain)."
+            },
+            {
+                id: 7, set: 1, topic: "So sánh hơn",
+                original: "No student in my class is as tall as Minh.",
+                prefix: "Minh is",
+                answers: ["the tallest student in my class"],
+                explanation: "Chuyển từ so sánh bằng phủ định (No ... as ... as) sang so sánh nhất (the + adj-est)."
+            },
+            {
+                id: 8, set: 1, topic: "Cấu trúc Used to",
+                original: "My father often walked to school when he was young.",
+                prefix: "My father used",
+                answers: ["to walk to school when he was young"],
+                explanation: "Diễn tả thói quen trong quá khứ: used to + V-infinitive."
+            },
+            {
+                id: 9, set: 1, topic: "Too ... to ↔ So ... that",
+                original: "The tea was too hot for her to drink.",
+                prefix: "The tea was so",
+                answers: ["hot that she couldn't drink it", "hot that she could not drink it"],
+                explanation: "Cấu trúc: S + be + too + adj + for O + to V ⇔ S + be + so + adj + that + S + couldn't/can't + V + it."
+            },
+            {
+                id: 10, set: 1, topic: "Lời đề nghị (Suggest)",
+                original: "\"Why don't we go to Do Son beach this weekend?\" said Hoa.",
+                prefix: "Hoa suggested",
+                answers: ["going to Do Son beach that weekend", "that we should go to Do Son beach that weekend"],
+                explanation: "Cấu trúc gợi ý: Why don't we + V? ⇔ S + suggested + V-ing."
+            },
+
+            // ĐỀ 2: NÂNG CAO & BIẾN ĐỔI THÌ (Câu 11–20)
+            {
+                id: 11, set: 2, topic: "Quá khứ đơn ↔ HTHT",
+                original: "The last time I saw Lan was two months ago.",
+                prefix: "I haven't",
+                answers: ["seen Lan for two months", "met Lan for two months"],
+                explanation: "The last time + S + V2/ed + was + time + ago ⇔ S + haven't/hasn't + V3/ed + for + time."
+            },
+            {
+                id: 12, set: 2, topic: "Bị động quá khứ",
+                original: "They built this bridge ten years ago.",
+                prefix: "This bridge",
+                answers: ["was built ten years ago"],
+                explanation: "Bị động quá khứ đơn: O + was/were + V3/ed."
+            },
+            {
+                id: 13, set: 2, topic: "Câu gián tiếp (Yes/No)",
+                original: "\"Do you like listening to pop music?\" she asked me.",
+                prefix: "She asked me",
+                answers: ["if I liked listening to pop music", "whether I liked listening to pop music"],
+                explanation: "Câu hỏi Yes/No trong lời nói gián tiếp: S + asked + O + if/whether + S + V (lùi thì)."
+            },
+            {
+                id: 14, set: 2, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If you don't hurry up, you will miss the train.",
+                prefix: "Unless",
+                answers: ["you hurry up, you will miss the train"],
+                explanation: "Unless = If ... not (trừ khi). Khi đổi If not → Unless thì bỏ trợ động từ phủ định 'don't'."
+            },
+            {
+                id: 15, set: 2, topic: "Spend ↔ Take",
+                original: "It takes me two hours to do my homework every day.",
+                prefix: "I spend",
+                answers: ["two hours doing my homework every day"],
+                explanation: "It takes/took + O + time + to V ⇔ S + spend(s)/spent + time + V-ing."
+            },
+            {
+                id: 16, set: 2, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because she was sick, she didn't go to school.",
+                prefix: "Because of",
+                answers: ["her sickness, she didn't go to school", "being sick, she didn't go to school"],
+                explanation: "Because + S + V ⇔ Because of + Noun phrase / V-ing."
+            },
+            {
+                id: 17, set: 2, topic: "Mệnh đề quan hệ",
+                original: "The man is my uncle. He is standing near the gate.",
+                prefix: "The man who",
+                answers: ["is standing near the gate is my uncle"],
+                explanation: "Dùng đại từ quan hệ 'who' thay cho 'He' để bổ nghĩa cho 'The man'."
+            },
+            {
+                id: 18, set: 2, topic: "So sánh kép",
+                original: "As he gets older, he becomes more thoughtful.",
+                prefix: "The older",
+                answers: ["he gets, the more thoughtful he becomes"],
+                explanation: "So sánh kép: The + so sánh hơn + S + V, the + so sánh hơn + S + V."
+            },
+            {
+                id: 19, set: 2, topic: "Câu ước (Wish - Can)",
+                original: "What a pity! I can't speak English fluently.",
+                prefix: "I wish",
+                answers: ["I could speak English fluently"],
+                explanation: "Ước khả năng không có thật ở hiện tại: lùi thì 'can't' → 'could'."
+            },
+            {
+                id: 20, set: 2, topic: "So ... that ↔ Such ... that",
+                original: "The film was so boring that we fell asleep.",
+                prefix: "It was such",
+                answers: ["a boring film that we fell asleep"],
+                explanation: "S + be + so + adj + that... ⇔ It + be + such + (a/an) + adj + N + that..."
+            },
+
+            // ĐỀ 3: CẤU TRÚC ĐẶC BIỆT (Câu 21–30)
+            {
+                id: 21, set: 3, topic: "Bị động nhờ vả",
+                original: "A mechanic repaired my father's car yesterday.",
+                prefix: "My father had",
+                answers: ["his car repaired yesterday", "his car repaired by a mechanic yesterday"],
+                explanation: "Cấu trúc nhờ vả bị động: have + something + V3/ed."
+            },
+            {
+                id: 22, set: 3, topic: "Đảo ngữ (Not only)",
+                original: "She not only sings well but also dances beautifully.",
+                prefix: "Not only",
+                answers: ["does she sing well, but she also dances beautifully", "does she sing well but she also dances beautifully"],
+                explanation: "Đảo ngữ với 'Not only' đứng đầu câu: Not only + trợ động từ + S + V, but S also + V."
+            },
+            {
+                id: 23, set: 3, topic: "Câu điều kiện loại 3",
+                original: "He didn't study hard, so he didn't pass the exam.",
+                prefix: "If he",
+                answers: ["had studied hard, he would have passed the exam"],
+                explanation: "Câu điều kiện loại 3 giả định trái với quá khứ: If + S + had + V3/ed, S + would have + V3/ed."
+            },
+            {
+                id: 24, set: 3, topic: "Câu gián tiếp (Wh-question)",
+                original: "\"Where do you live?\" the teacher asked Nam.",
+                prefix: "The teacher asked Nam",
+                answers: ["where he lived"],
+                explanation: "Câu hỏi Wh trong lời nói gián tiếp: S + asked + O + Wh-word + S + V (lùi thì, không đảo ngữ)."
+            },
+            {
+                id: 25, set: 3, topic: "Bị động với Modal Verb",
+                original: "We must protect our environment.",
+                prefix: "Our environment",
+                answers: ["must be protected"],
+                explanation: "Bị động với động từ khuyết thiếu: modal verb + be + V3/ed."
+            },
+            {
+                id: 26, set: 3, topic: "Cấu trúc Would rather",
+                original: "I prefer watching TV to reading books.",
+                prefix: "I would rather",
+                answers: ["watch TV than read books"],
+                explanation: "Prefer V-ing to V-ing ⇔ Would rather + V + than + V."
+            },
+            {
+                id: 27, set: 3, topic: "Cấu trúc Enough",
+                original: "He is too young to drive a car.",
+                prefix: "He is not",
+                answers: ["old enough to drive a car"],
+                explanation: "too + adj + to V ⇔ not + (tính từ trái nghĩa) + enough + to V."
+            },
+            {
+                id: 28, set: 3, topic: "Quá khứ đơn ↔ HTHT (First time)",
+                original: "I have never visited Hue before.",
+                prefix: "This is the first time",
+                answers: ["I have visited Hue", "I have ever visited Hue"],
+                explanation: "S + have/has + never + V3/ed + before ⇔ This is the first time + S + have/has + V3/ed."
+            },
+            {
+                id: 29, set: 3, topic: "Mệnh đề quan hệ (Which)",
+                original: "The book is very interesting. I bought it yesterday.",
+                prefix: "The book which",
+                answers: ["I bought yesterday is very interesting"],
+                explanation: "Dùng 'which' thay cho tân ngữ chỉ vật 'it' (lược bỏ 'it')."
+            },
+            {
+                id: 30, set: 3, topic: "Câu ước (Wish - Quá khứ)",
+                original: "I regret not going to the party last night.",
+                prefix: "I wish",
+                answers: ["I had gone to the party last night"],
+                explanation: "Ước trái với quá khứ (regret + not + V-ing): S + wish + S + had + V3/ed."
+            },
+
+            // ĐỀ 4: TỔNG HỢP ĐỀ THI HẢI PHÒNG (Câu 31–40)
+            {
+                id: 31, set: 4, topic: "So sánh bằng",
+                original: "This exercise is easier than the previous one.",
+                prefix: "The previous exercise",
+                answers: ["is not as easy as this one", "isn't as easy as this one", "is not so easy as this one"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 32, set: 4, topic: "Bị động đặc biệt (It is said)",
+                original: "People say that he is a very good teacher.",
+                prefix: "He is said",
+                answers: ["to be a very good teacher"],
+                explanation: "Bị động với động từ tường thuật: S + be + said + to + V (cùng thì hiện tại)."
+            },
+            {
+                id: 33, set: 4, topic: "Câu gián tiếp (Lời khuyên)",
+                original: "\"You should go to bed early,\" the doctor said to me.",
+                prefix: "The doctor advised me",
+                answers: ["to go to bed early"],
+                explanation: "Cấu trúc tường thuật lời khuyên: advise + O + to V."
+            },
+            {
+                id: 34, set: 4, topic: "Cấu trúc Remember / Forget",
+                original: "Remember to turn off the lights before you go out.",
+                prefix: "Don't forget",
+                answers: ["to turn off the lights before you go out"],
+                explanation: "Remember + to V (nhớ làm gì) ⇔ Don't forget + to V (đừng quên làm gì)."
+            },
+            {
+                id: 35, set: 4, topic: "Đảo ngữ (Hardly)",
+                original: "As soon as he arrived home, it started to rain.",
+                prefix: "Hardly",
+                answers: ["had he arrived home when it started to rain"],
+                explanation: "Đảo ngữ với Hardly: Hardly + had + S + V3/ed + when + S + V2/ed."
+            },
+            {
+                id: 36, set: 4, topic: "Cấu trúc Look forward to",
+                original: "I am excited about seeing you next week.",
+                prefix: "I am looking",
+                answers: ["forward to seeing you next week"],
+                explanation: "look forward to + V-ing (mong đợi điều gì)."
+            },
+            {
+                id: 37, set: 4, topic: "Cấu trúc It's time",
+                original: "You should start revising for the exam now.",
+                prefix: "It's time",
+                answers: ["you started revising for the exam", "for you to start revising for the exam"],
+                explanation: "It's time + S + V2/ed (đã đến lúc ai đó phải làm gì)."
+            },
+            {
+                id: 38, set: 4, topic: "Câu bị động HTHT",
+                original: "They have just repaired the roof of the house.",
+                prefix: "The roof of the house",
+                answers: ["has just been repaired"],
+                explanation: "Bị động hiện tại hoàn thành: O + has/have + just + been + V3/ed."
+            },
+            {
+                id: 39, set: 4, topic: "Câu điều kiện loại 1",
+                original: "Work hard and you will pass the entrance exam.",
+                prefix: "If you",
+                answers: ["work hard, you will pass the entrance exam"],
+                explanation: "Mệnh lệnh + and + will ... ⇔ If + S + V(hiện tại đơn), S + will + V."
+            },
+            {
+                id: 40, set: 4, topic: "Liên từ (So ↔ Because)",
+                original: "Because the weather was cold, we stayed indoors.",
+                prefix: "The weather was",
+                answers: ["cold, so we stayed indoors"],
+                explanation: "Because + nguyên nhân, kết quả ⇔ Nguyên nhân, so + kết quả."
+            },
+
+            // ĐỀ 5: NÂNG CAO & ĐẢO NGỮ (Câu 41–50)
+            {
+                id: 41, set: 5, topic: "Đảo ngữ (No sooner...than)",
+                original: "As soon as the teacher entered the room, the students stood up.",
+                prefix: "No sooner",
+                answers: ["had the teacher entered the room than the students stood up"],
+                explanation: "Đảo ngữ với 'No sooner': No sooner + had + S + V3/ed + than + S + V2/ed."
+            },
+            {
+                id: 42, set: 5, topic: "Câu gián tiếp (Lời mời)",
+                original: "\"Would you like to have dinner with my family tonight?\" Nam said to Hoa.",
+                prefix: "Nam invited Hoa",
+                answers: ["to have dinner with his family that night"],
+                explanation: "Cấu trúc tường thuật lời mời: invite + O + to V (đổi 'my' → 'his', 'tonight' → 'that night')."
+            },
+            {
+                id: 43, set: 5, topic: "Bị động đặc biệt (It is believed)",
+                original: "People believe that the thieves escaped through the back door.",
+                prefix: "The thieves are believed",
+                answers: ["to have escaped through the back door"],
+                explanation: "Bị động với động từ tường thuật khác thì (hiện tại – quá khứ): S + be + believed + to have + V3/ed."
+            },
+            {
+                id: 44, set: 5, topic: "Cấu trúc Prevent/Stop",
+                original: "The heavy rain prevented us from going on a picnic.",
+                prefix: "Because of",
+                answers: ["the heavy rain, we couldn't go on a picnic", "the heavy rain, we did not go on a picnic", "the heavy rain, we didn't go on a picnic"],
+                explanation: "prevent + O + from + V-ing = khiến ai đó không thể làm gì."
+            },
+            {
+                id: 45, set: 5, topic: "So sánh kép (More and more)",
+                original: "Houses in big cities are becoming more and more expensive.",
+                prefix: "It is becoming",
+                answers: ["more and more expensive to buy a house in big cities", "more and more expensive to buy houses in big cities"],
+                explanation: "Cấu trúc giả chủ ngữ: It is becoming + more and more + adj + to V."
+            },
+            {
+                id: 46, set: 5, topic: "Rút gọn mệnh đề quan hệ",
+                original: "The boy who is playing football in the yard is my younger brother.",
+                prefix: "The boy playing",
+                answers: ["football in the yard is my younger brother"],
+                explanation: "Rút gọn mệnh đề quan hệ chủ động: bỏ đại từ quan hệ 'who' và 'to be', giữ lại V-ing."
+            },
+            {
+                id: 47, set: 5, topic: "Đảo ngữ (Only after)",
+                original: "She only understood the problem after he explained it carefully.",
+                prefix: "Only after",
+                answers: ["he explained it carefully did she understand the problem"],
+                explanation: "Đảo ngữ với 'Only after + mệnh đề': đảo ngữ ở mệnh đề chính (did + S + V)."
+            },
+            {
+                id: 48, set: 5, topic: "Cấu trúc Be used to",
+                original: "She finds it easy to get up early in the morning now.",
+                prefix: "She is used",
+                answers: ["to getting up early in the morning now", "to getting up early in the morning"],
+                explanation: "be/get used to + V-ing (quen với việc gì đó)."
+            },
+            {
+                id: 49, set: 5, topic: "Câu điều kiện loại 2 (Without)",
+                original: "If it weren't for your help, I wouldn't pass the exam.",
+                prefix: "Without",
+                answers: ["your help, I wouldn't pass the exam", "your help, I would not pass the exam"],
+                explanation: "Without + N/V-ing = If it weren't for + N (nếu không có...)."
+            },
+            {
+                id: 50, set: 5, topic: "Câu gián tiếp (Xin lỗi)",
+                original: "\"I'm sorry I broke your favorite vase,\" Peter said to Mary.",
+                prefix: "Peter apologized",
+                answers: ["to Mary for breaking her favorite vase", "for breaking Mary's favorite vase"],
+                explanation: "Cấu trúc tường thuật lời xin lỗi: apologize (to sb) for + V-ing."
+            },
+
+            // ĐỀ 6: TỔNG HỢP BẪY ĐỀ THI VÀO 10 (Câu 51–60)
+            {
+                id: 51, set: 6, topic: "So sánh nhất ↔ HTHT",
+                original: "I have never read a more interesting novel than this one.",
+                prefix: "This is the",
+                answers: ["most interesting novel I have ever read"],
+                explanation: "S + have/has + never + V3/ed + a more adj N ⇔ This is the most adj N + S + have/has + ever + V3/ed."
+            },
+            {
+                id: 52, set: 6, topic: "Câu bị động với Get",
+                original: "She asked someone to paint her bedroom last week.",
+                prefix: "She got",
+                answers: ["her bedroom painted last week"],
+                explanation: "Cấu trúc nhờ vả bị động với 'get': get + something + V3/ed."
+            },
+            {
+                id: 53, set: 6, topic: "Cấu trúc Too ... to",
+                original: "He spoke so fast that we couldn't understand him.",
+                prefix: "He spoke too",
+                answers: ["fast for us to understand", "fast for us to understand him"],
+                explanation: "so + adv + that + S + couldn't + V ⇔ too + adv + for O + to V."
+            },
+            {
+                id: 54, set: 6, topic: "Câu gián tiếp (Cảnh báo)",
+                original: "\"Don't swim too far from the shore,\" the lifeguard said to the boys.",
+                prefix: "The lifeguard warned",
+                answers: ["the boys not to swim too far from the shore"],
+                explanation: "Cấu trúc cảnh báo: warn + O + not to V."
+            },
+            {
+                id: 55, set: 6, topic: "Mệnh đề quan hệ (Whose)",
+                original: "The girl is my classmate. Her father is a pilot.",
+                prefix: "The girl whose",
+                answers: ["father is a pilot is my classmate"],
+                explanation: "Dùng đại từ quan hệ sở hữu 'whose' thay cho 'Her'."
+            },
+            {
+                id: 56, set: 6, topic: "Cấu trúc Succeed in ↔ Manage to",
+                original: "They managed to solve the difficult math problem.",
+                prefix: "They succeeded",
+                answers: ["in solving the difficult math problem"],
+                explanation: "manage + to V ⇔ succeed in + V-ing (thành công trong việc làm gì)."
+            },
+            {
+                id: 57, set: 6, topic: "Đảo ngữ (Never)",
+                original: "I have never seen such a beautiful sunset before.",
+                prefix: "Never",
+                answers: ["have I seen such a beautiful sunset before", "before have I seen such a beautiful sunset"],
+                explanation: "Đảo ngữ với 'Never' đứng đầu câu: Never + have/has + S + V3/ed."
+            },
+            {
+                id: 58, set: 6, topic: "Câu điều kiện loại 3 (But for)",
+                original: "If she hadn't helped us, we would have been late.",
+                prefix: "But for",
+                answers: ["her help, we would have been late"],
+                explanation: "But for + N = If it hadn't been for + N (nếu không có... trong quá khứ)."
+            },
+            {
+                id: 59, set: 6, topic: "Cấu trúc Be worth",
+                original: "You should visit Cat Ba Island when you come to Hai Phong.",
+                prefix: "Cat Ba Island is worth",
+                answers: ["visiting when you come to Hai Phong", "a visit when you come to Hai Phong"],
+                explanation: "be worth + V-ing / Noun (đáng để làm gì)."
+            },
+            {
+                id: 60, set: 6, topic: "Liên từ (In spite of ↔ Although)",
+                original: "In spite of his old age, he still runs five kilometers every morning.",
+                prefix: "Although",
+                answers: ["he is old, he still runs five kilometers every morning"],
+                explanation: "In spite of + Noun phrase (his old age) ⇔ Although + S + V (he is old)."
+            },
+
+            // ĐỀ 7: DẠNG BÀI TỦ THI VÀO 10 (Câu 61–70)
+            {
+                id: 61, set: 7, topic: "Bị động với Need",
+                original: "Someone needs to clean the classroom right now.",
+                prefix: "The classroom needs",
+                answers: ["cleaning right now", "to be cleaned right now"],
+                explanation: "Chủ ngữ là vật: S(vật) + need + V-ing ⇔ S(vật) + need + to be + V3/ed (cần được làm gì)."
+            },
+            {
+                id: 62, set: 7, topic: "Bị động với Make",
+                original: "The teacher made the students do a lot of homework.",
+                prefix: "The students were",
+                answers: ["made to do a lot of homework by the teacher", "made to do a lot of homework"],
+                explanation: "Chủ động: make + O + V(bare) ⇔ Bị động: be made + to V."
+            },
+            {
+                id: 63, set: 7, topic: "Câu gián tiếp (Deny)",
+                original: "\"I didn't steal your wallet,\" the boy said to me.",
+                prefix: "The boy denied",
+                answers: ["stealing my wallet", "having stolen my wallet"],
+                explanation: "Cấu trúc tường thuật phủ nhận: deny + V-ing (chối là đã làm gì)."
+            },
+            {
+                id: 64, set: 7, topic: "Câu gián tiếp (Accuse)",
+                original: "\"You broke the window, Tom!\" said Mrs. Brown.",
+                prefix: "Mrs. Brown accused",
+                answers: ["Tom of breaking the window"],
+                explanation: "Cấu trúc buộc tội: accuse + O + of + V-ing (buộc tội ai làm gì)."
+            },
+            {
+                id: 65, set: 7, topic: "Đảo ngữ (So ... that)",
+                original: "The weather was so terrible that we couldn't go out.",
+                prefix: "So terrible",
+                answers: ["was the weather that we couldn't go out", "was the weather that we could not go out"],
+                explanation: "Đảo ngữ với 'So + adj': So + adj + be + S + that + mệnh đề."
+            },
+            {
+                id: 66, set: 7, topic: "Cấu trúc Mind + V-ing",
+                original: "Could you please open the door for me?",
+                prefix: "Would you mind",
+                answers: ["opening the door for me"],
+                explanation: "Lời yêu cầu lịch sự: Would you mind / Do you mind + V-ing?"
+            },
+            {
+                id: 67, set: 7, topic: "Quá khứ đơn ↔ HTHT (Since)",
+                original: "I haven't eaten this kind of food since I moved to Hai Phong.",
+                prefix: "The last time",
+                answers: ["I ate this kind of food was when I moved to Hai Phong"],
+                explanation: "S + haven't + V3/ed + since + S + V2/ed ⇔ The last time + S + V2/ed + was + when + S + V2/ed."
+            },
+            {
+                id: 68, set: 7, topic: "Mệnh đề quan hệ rút gọn (Bị động)",
+                original: "The house which was built in 1990 belongs to my grandfather.",
+                prefix: "The house built",
+                answers: ["in 1990 belongs to my grandfather"],
+                explanation: "Rút gọn mệnh đề quan hệ bị động: bỏ 'which was', giữ lại quá khứ phân từ (V3/ed)."
+            },
+            {
+                id: 69, set: 7, topic: "Cấu trúc It's no use",
+                original: "It is not helpful to argue with him about that matter.",
+                prefix: "It's no use",
+                answers: ["arguing with him about that matter"],
+                explanation: "It's no use / no good + V-ing (thật vô ích khi làm gì)."
+            },
+            {
+                id: 70, set: 7, topic: "Câu điều kiện loại 1 (Otherwise)",
+                original: "You must leave now, otherwise you will miss the last bus.",
+                prefix: "If you",
+                answers: ["don't leave now, you will miss the last bus", "do not leave now, you will miss the last bus"],
+                explanation: "Mệnh lệnh + otherwise + will... ⇔ If + S + don't/doesn't + V, S + will + V."
+            },
+
+            // ĐỀ 8: CHUYÊN SÂU & ĐẢO NGỮ NÂNG CAO (Câu 71–80)
+            {
+                id: 71, set: 8, topic: "Đảo ngữ (Such ... that)",
+                original: "It was such a difficult exam that few students passed it.",
+                prefix: "Such",
+                answers: ["a difficult exam was it that few students passed it"],
+                explanation: "Đảo ngữ với 'Such': Such + (a/an) + adj + N + be + S + that + mệnh đề."
+            },
+            {
+                id: 72, set: 8, topic: "Câu gián tiếp (Congratulate)",
+                original: "\"Congratulations! You won the first prize,\" Lan said to Minh.",
+                prefix: "Lan congratulated",
+                answers: ["Minh on winning the first prize"],
+                explanation: "Cấu trúc chúc mừng: congratulate + O + on + V-ing."
+            },
+            {
+                id: 73, set: 8, topic: "Đảo ngữ (Only by)",
+                original: "You can only pass the exam by studying hard every day.",
+                prefix: "Only by",
+                answers: ["studying hard every day can you pass the exam"],
+                explanation: "Đảo ngữ với 'Only by + V-ing': Only by + V-ing + modal/trợ động từ + S + V."
+            },
+            {
+                id: 74, set: 8, topic: "Mệnh đề quan hệ có giới từ",
+                original: "The city is very peaceful. I was born in that city.",
+                prefix: "The city in which",
+                answers: ["I was born is very peaceful"],
+                explanation: "Dùng giới từ + which thay cho 'where': in which = where."
+            },
+            {
+                id: 75, set: 8, topic: "Cấu trúc Too ... to ↔ Not enough",
+                original: "The coffee was too bitter for me to drink.",
+                prefix: "The coffee wasn't",
+                answers: ["sweet enough for me to drink", "sweet enough to drink"],
+                explanation: "too + adj + to V ⇔ not + adj (trái nghĩa) + enough + (for O) + to V."
+            },
+            {
+                id: 76, set: 8, topic: "Cấu trúc Prefer ... to",
+                original: "She likes staying at home better than going to the cinema.",
+                prefix: "She prefers",
+                answers: ["staying at home to going to the cinema"],
+                explanation: "like V-ing better than V-ing ⇔ prefer V-ing to V-ing (thích làm gì hơn làm gì)."
+            },
+            {
+                id: 77, set: 8, topic: "Bị động với Let",
+                original: "My parents didn't let me go out late at night.",
+                prefix: "I wasn't",
+                answers: ["allowed to go out late at night by my parents", "allowed to go out late at night"],
+                explanation: "Chủ động: let + O + V ⇔ Bị động: be allowed + to V."
+            },
+            {
+                id: 78, set: 8, topic: "Đảo ngữ (Little)",
+                original: "He didn't realize that he had made a big mistake.",
+                prefix: "Little",
+                answers: ["did he realize that he had made a big mistake"],
+                explanation: "Đảo ngữ với 'Little' (mang nghĩa phủ định 'hầu như không'): Little + trợ động từ + S + V."
+            },
+            {
+                id: 79, set: 8, topic: "Câu ước (Wish - Quá khứ)",
+                original: "I'm sorry that I didn't attend your birthday party yesterday.",
+                prefix: "I wish",
+                answers: ["I had attended your birthday party yesterday"],
+                explanation: "Ước trái với sự thật trong quá khứ: S + wish + S + had + V3/ed."
+            },
+            {
+                id: 80, set: 8, topic: "Cấu trúc It's a pity",
+                original: "What a pity! We don't have a longer summer holiday.",
+                prefix: "We wish",
+                answers: ["we had a longer summer holiday"],
+                explanation: "What a pity! / I'm sorry... (hiện tại) ⇔ S + wish + S + V2/ed."
+            },
+
+            // ĐỀ 9: TƯỜNG THUẬT & BỊ ĐỘNG ĐẶC BIỆT (Câu 81–90)
+            {
+                id: 81, set: 9, topic: "Câu gián tiếp (Promise)",
+                original: "\"I will help you with your project tomorrow,\" Nam said to Lan.",
+                prefix: "Nam promised",
+                answers: ["to help Lan with her project the next day", "to help Lan with her project the following day"],
+                explanation: "Cấu trúc tường thuật lời hứa: promise + to V (đổi 'you' → 'Lan', 'your' → 'her', 'tomorrow' → 'the next day')."
+            },
+            {
+                id: 82, set: 9, topic: "Câu gián tiếp (Remind)",
+                original: "\"Don't forget to bring your umbrella,\" Mum said to me.",
+                prefix: "Mum reminded me",
+                answers: ["to bring my umbrella"],
+                explanation: "Cấu trúc nhắc nhở: remind + O + to V (nhắc ai nhớ làm gì)."
+            },
+            {
+                id: 83, set: 9, topic: "Bị động đặc biệt (It is reported)",
+                original: "People report that two people were injured in the accident.",
+                prefix: "Two people are reported",
+                answers: ["to have been injured in the accident"],
+                explanation: "Bị động với động từ tường thuật khác thì (hiện tại – quá khứ bị động): S + be + reported + to have been + V3/ed."
+            },
+            {
+                id: 84, set: 9, topic: "Đảo ngữ (Seldom)",
+                original: "She seldom goes out alone at night.",
+                prefix: "Seldom",
+                answers: ["does she go out alone at night"],
+                explanation: "Đảo ngữ với trạng từ tần suất mang nghĩa phủ định 'Seldom': Seldom + trợ động từ + S + V."
+            },
+            {
+                id: 85, set: 9, topic: "Cấu trúc Can't help",
+                original: "Whenever I watch that comedy, I can't stop laughing.",
+                prefix: "Whenever I watch that comedy, I can't help",
+                answers: ["laughing"],
+                explanation: "Cấu trúc: can't stop + V-ing ⇔ can't help + V-ing (không thể nhịn được làm gì)."
+            },
+            {
+                id: 86, set: 9, topic: "Cấu trúc Have difficulty",
+                original: "He found it difficult to learn Chinese characters.",
+                prefix: "He had difficulty",
+                answers: ["learning Chinese characters", "in learning Chinese characters"],
+                explanation: "find it difficult + to V ⇔ have difficulty (in) + V-ing (gặp khó khăn khi làm gì)."
+            },
+            {
+                id: 87, set: 9, topic: "Câu gián tiếp (Refuse)",
+                original: "\"No, I won't lend you my car,\" John said to me.",
+                prefix: "John refused",
+                answers: ["to lend me his car"],
+                explanation: "Cấu trúc từ chối: refuse + to V (từ chối làm gì)."
+            },
+            {
+                id: 88, set: 9, topic: "Bị động với Prevent",
+                original: "The police prevented the tourists from entering the restricted area.",
+                prefix: "The tourists were",
+                answers: ["prevented from entering the restricted area by the police", "prevented from entering the restricted area"],
+                explanation: "Chuyển sang bị động: O + was/were + prevented from + V-ing."
+            },
+            {
+                id: 89, set: 9, topic: "Cấu trúc Because of",
+                original: "Because the traffic was heavy, we arrived at the airport late.",
+                prefix: "Because of",
+                answers: ["the heavy traffic, we arrived at the airport late"],
+                explanation: "Because + S + V (the traffic was heavy) ⇔ Because of + Noun phrase (the heavy traffic)."
+            },
+            {
+                id: 90, set: 9, topic: "So sánh kép",
+                original: "If you read more books, you will know more.",
+                prefix: "The more",
+                answers: ["books you read, the more you will know", "books you read, the more you know"],
+                explanation: "Cấu trúc so sánh kép với danh từ: The more + N + S + V, the more + S + V."
+            },
+
+            // ĐỀ 10: TỔNG HỢP BỨT PHÁ ĐIỂM 9–10 (Câu 91–100)
+            {
+                id: 91, set: 10, topic: "Đảo ngữ (Not until)",
+                original: "He didn't realize the importance of health until he got seriously ill.",
+                prefix: "Not until",
+                answers: ["he got seriously ill did he realize the importance of health"],
+                explanation: "Đảo ngữ với 'Not until + mệnh đề': đảo ngữ ở mệnh đề chính (did + S + V)."
+            },
+            {
+                id: 92, set: 10, topic: "Đảo ngữ (Scarcely...when)",
+                original: "As soon as she closed her eyes, the phone rang.",
+                prefix: "Scarcely",
+                answers: ["had she closed her eyes when the phone rang"],
+                explanation: "Đảo ngữ với 'Scarcely': Scarcely + had + S + V3/ed + when + S + V2/ed."
+            },
+            {
+                id: 93, set: 10, topic: "Câu điều kiện hỗn hợp",
+                original: "She didn't take her umbrella yesterday, so she is wet now.",
+                prefix: "If she",
+                answers: ["had taken her umbrella yesterday, she wouldn't be wet now", "had taken her umbrella yesterday, she would not be wet now"],
+                explanation: "Điều kiện hỗn hợp (3–2): giả thiết quá khứ (had + V3/ed), kết quả hiện tại (would + V)."
+            },
+            {
+                id: 94, set: 10, topic: "Câu gián tiếp (Threaten)",
+                original: "\"If you don't pay me, I will call the police,\" the man said to him.",
+                prefix: "The man threatened",
+                answers: ["to call the police if he didn't pay him", "to call the police if he did not pay him"],
+                explanation: "Cấu trúc đe dọa: threaten + to V (lùi thì mệnh đề 'if': don't pay → didn't pay)."
+            },
+            {
+                id: 95, set: 10, topic: "Bị động nhờ vả (Have sth done)",
+                original: "We are going to ask someone to paint our living room next week.",
+                prefix: "We are going to have",
+                answers: ["our living room painted next week"],
+                explanation: "Cấu trúc nhờ vả bị động: have + something + V3/ed."
+            },
+            {
+                id: 96, set: 10, topic: "Cấu trúc Be supposed to",
+                original: "Students are expected to wear uniforms on Mondays.",
+                prefix: "Students are supposed",
+                answers: ["to wear uniforms on Mondays"],
+                explanation: "be expected to V ⇔ be supposed to V (được mong đợi/có bổn phận làm gì)."
+            },
+            {
+                id: 97, set: 10, topic: "Cấu trúc Too ... to ↔ Enough",
+                original: "The box is so heavy that the little boy can't lift it.",
+                prefix: "The box isn't",
+                answers: ["light enough for the little boy to lift", "light enough for him to lift"],
+                explanation: "so + adj + that + can't ⇔ not + adj (trái nghĩa: heavy → light) + enough + for O + to V."
+            },
+            {
+                id: 98, set: 10, topic: "Mệnh đề quan hệ (Whom/With whom)",
+                original: "The teacher is very kind. I am talking to him.",
+                prefix: "The teacher to whom",
+                answers: ["I am talking is very kind"],
+                explanation: "Dùng giới từ + whom thay cho tân ngữ chỉ người 'him' sau giới từ 'to'."
+            },
+            {
+                id: 99, set: 10, topic: "Cấu trúc Regret + V-ing",
+                original: "I feel sorry that I didn't listen to my parents' advice.",
+                prefix: "I regret",
+                answers: ["not listening to my parents' advice", "not having listened to my parents' advice"],
+                explanation: "regret + (not) + V-ing (hối tiếc vì đã/không làm gì trong quá khứ)."
+            },
+            {
+                id: 100, set: 10, topic: "Đảo ngữ (No matter how)",
+                original: "Although the test was very difficult, he still got a high score.",
+                prefix: "No matter how",
+                answers: ["difficult the test was, he still got a high score"],
+                explanation: "Cấu trúc: No matter how + adj/adv + S + V, mệnh đề chính (dù... đến đâu đi nữa)."
+            },
+
+            // ĐỀ 11: TƯỜNG THUẬT, GIỚI TỪ & ĐẢO NGỮ (Câu 101–110)
+            {
+                id: 101, set: 11, topic: "Câu gián tiếp (Insist on)",
+                original: "\"I really must pay for the dinner,\" John said to me.",
+                prefix: "John insisted",
+                answers: ["on paying for the dinner"],
+                explanation: "Cấu trúc tường thuật khăng khăng: insist on + V-ing (khăng khăng đòi làm gì)."
+            },
+            {
+                id: 102, set: 11, topic: "Câu gián tiếp (Offer)",
+                original: "\"Shall I carry that heavy suitcase for you?\" Nam said to Hoa.",
+                prefix: "Nam offered",
+                answers: ["to carry that heavy suitcase for Hoa"],
+                explanation: "Cấu trúc đề nghị giúp đỡ: offer + to V (đề nghị làm gì cho ai)."
+            },
+            {
+                id: 103, set: 11, topic: "Câu gián tiếp (Admit)",
+                original: "\"Yes, I broke the vase yesterday,\" the boy said.",
+                prefix: "The boy admitted",
+                answers: ["breaking the vase the day before", "having broken the vase the day before", "breaking the vase the previous day"],
+                explanation: "Cấu trúc thừa nhận: admit + V-ing / having V3/ed (đổi 'yesterday' → 'the day before / the previous day')."
+            },
+            {
+                id: 104, set: 11, topic: "Cấu trúc Be proud of ↔ Take pride in",
+                original: "Mrs. Lan is very proud of her son's academic achievements.",
+                prefix: "Mrs. Lan takes",
+                answers: ["pride in her son's academic achievements", "great pride in her son's academic achievements"],
+                explanation: "be proud of + N/V-ing ⇔ take pride in + N/V-ing (tự hào về)."
+            },
+            {
+                id: 105, set: 11, topic: "Cấu trúc Object to + V-ing",
+                original: "Many local residents don't agree with building a new factory here.",
+                prefix: "Many local residents object",
+                answers: ["to building a new factory here"],
+                explanation: "Cấu trúc phản đối: object to + V-ing / N."
+            },
+            {
+                id: 106, set: 11, topic: "Đảo ngữ (At no time)",
+                original: "I have never doubted his honesty.",
+                prefix: "At no time",
+                answers: ["have I doubted his honesty"],
+                explanation: "Đảo ngữ với 'At no time' (không bao giờ): At no time + trợ động từ + S + V."
+            },
+            {
+                id: 107, set: 11, topic: "Cấu trúc Be capable of",
+                original: "She can solve this complex math problem easily.",
+                prefix: "She is capable",
+                answers: ["of solving this complex math problem easily"],
+                explanation: "can + V ⇔ be capable of + V-ing (có khả năng làm gì)."
+            },
+            {
+                id: 108, set: 11, topic: "Câu bị động (It is thought)",
+                original: "People think that he lived in London for ten years.",
+                prefix: "He is thought",
+                answers: ["to have lived in London for ten years"],
+                explanation: "Bị động với động từ tường thuật khác thì (hiện tại – quá khứ): S + be + thought + to have + V3/ed."
+            },
+            {
+                id: 109, set: 11, topic: "Cấu trúc It's high time",
+                original: "You really ought to clean your messy room now.",
+                prefix: "It's high time",
+                answers: ["you cleaned your messy room"],
+                explanation: "It's high time + S + V2/ed (đã đến lúc ai đó phải làm gì)."
+            },
+            {
+                id: 110, set: 11, topic: "Câu điều kiện loại 2 (Without)",
+                original: "Without your advice, I wouldn't know what to do.",
+                prefix: "If it",
+                answers: ["weren't for your advice, I wouldn't know what to do", "were not for your advice, I would not know what to do"],
+                explanation: "Without + N ⇔ If it weren't for + N (câu điều kiện loại 2)."
+            },
+
+            // ĐỀ 12: CHUYÊN SÂU BỨT PHÁ THỦ KHOA (Câu 111–120)
+            {
+                id: 111, set: 12, topic: "Đảo ngữ (On no account)",
+                original: "You must not reveal this secret to anyone under any circumstances.",
+                prefix: "On no account",
+                answers: ["must you reveal this secret to anyone"],
+                explanation: "Đảo ngữ với 'On no account' (dù bất cứ lý do gì cũng không): On no account + modal + S + V."
+            },
+            {
+                id: 112, set: 12, topic: "Đảo ngữ (Not a single word)",
+                original: "He didn't say a single word during the entire meeting.",
+                prefix: "Not a single word",
+                answers: ["did he say during the entire meeting"],
+                explanation: "Đưa tân ngữ phủ định 'Not a single word' lên đầu câu phải đảo ngữ: did + S + V."
+            },
+            {
+                id: 113, set: 12, topic: "Bị động nhờ vả chủ động (Have sb do sth)",
+                original: "I asked the plumber to fix the leaking pipe.",
+                prefix: "I had the plumber",
+                answers: ["fix the leaking pipe"],
+                explanation: "Cấu trúc nhờ vả chủ động: have + O (người) + V(bare-infinitive)."
+            },
+            {
+                id: 114, set: 12, topic: "Câu gián tiếp (Complain)",
+                original: "\"The room is too noisy!\" the guest said to the receptionist.",
+                prefix: "The guest complained",
+                answers: ["that the room was too noisy", "to the receptionist that the room was too noisy", "about the noisy room"],
+                explanation: "Cấu trúc phàn nàn: complain (to sb) that + S + V (lùi thì)."
+            },
+            {
+                id: 115, set: 12, topic: "Câu điều kiện loại 3 (Had + S + V3/ed)",
+                original: "If he had worked harder, he would have passed the exam.",
+                prefix: "Had he",
+                answers: ["worked harder, he would have passed the exam"],
+                explanation: "Đảo ngữ câu điều kiện loại 3: Had + S + V3/ed, S + would have + V3/ed."
+            },
+            {
+                id: 116, set: 12, topic: "Đảo ngữ câu điều kiện loại 1",
+                original: "If you should meet Lan, please tell her to call me.",
+                prefix: "Should you",
+                answers: ["meet Lan, please tell her to call me"],
+                explanation: "Đảo ngữ câu điều kiện loại 1: Should + S + V(bare), mệnh đề chính."
+            },
+            {
+                id: 117, set: 12, topic: "Cấu trúc Make sure",
+                original: "Be certain to lock the door carefully before going to bed.",
+                prefix: "Make sure",
+                answers: ["you lock the door carefully before going to bed", "to lock the door carefully before going to bed"],
+                explanation: "make sure + (that) S + V / to V (đảm bảo chắc chắn làm gì)."
+            },
+            {
+                id: 118, set: 12, topic: "Cấu trúc Be keen on",
+                original: "My brother really enjoys playing chess in his free time.",
+                prefix: "My brother is keen",
+                answers: ["on playing chess in his free time"],
+                explanation: "enjoy + V-ing ⇔ be keen on + V-ing (rất thích làm gì)."
+            },
+            {
+                id: 119, set: 12, topic: "Cấu trúc Be responsible for",
+                original: "She has the responsibility to look after these children.",
+                prefix: "She is responsible",
+                answers: ["for looking after these children"],
+                explanation: "have the responsibility to V ⇔ be responsible for + V-ing (chịu trách nhiệm về)."
+            },
+            {
+                id: 120, set: 12, topic: "Cấu trúc So as not to",
+                original: "He walked quietly so that he wouldn't wake the baby up.",
+                prefix: "He walked quietly so as",
+                answers: ["not to wake the baby up"],
+                explanation: "so that + S + wouldn't/couldn't + V ⇔ so as not to / in order not to + V (để không)."
+            },
+
+            // ĐỀ 13: DẠNG ĐỀ QUEN THUỘC HẢI PHÒNG 1 (Câu 121–130)
+            {
+                id: 121, set: 13, topic: "Quá khứ đơn ↔ HTHT (When/How long)",
+                original: "When did you start working for this company?",
+                prefix: "How long",
+                answers: ["have you worked for this company", "have you been working for this company"],
+                explanation: "When did + S + start/begin + V-ing? ⇔ How long + have/has + S + V3/ed (hoặc been V-ing)?"
+            },
+            {
+                id: 122, set: 13, topic: "Quá khứ đơn ↔ HTHT (It's... since)",
+                original: "I haven't visited my hometown for five years.",
+                prefix: "It's five years",
+                answers: ["since I last visited my hometown", "since I visited my hometown"],
+                explanation: "S + haven't/hasn't + V3/ed + for + time ⇔ It is + time + since + S + (last) + V2/ed."
+            },
+            {
+                id: 123, set: 13, topic: "Cụm động từ (Take care of ↔ Look after)",
+                original: "My grandmother takes good care of my younger sister.",
+                prefix: "My grandmother looks",
+                answers: ["after my younger sister well"],
+                explanation: "take care of = look after (chăm sóc); đổi tính từ 'good' thành trạng từ 'well' đặt cuối câu."
+            },
+            {
+                id: 124, set: 13, topic: "Cấu trúc Be interested in ↔ Be fond of",
+                original: "Nam is very interested in collecting old stamps.",
+                prefix: "Nam is very fond",
+                answers: ["of collecting old stamps"],
+                explanation: "be interested in + V-ing ⇔ be fond of + V-ing (thích thú với việc gì)."
+            },
+            {
+                id: 125, set: 13, topic: "Câu bị động (Be going to)",
+                original: "They are going to build a new supermarket in our town.",
+                prefix: "A new supermarket",
+                answers: ["is going to be built in our town"],
+                explanation: "Bị động với 'be going to': S + am/is/are + going to be + V3/ed."
+            },
+            {
+                id: 126, set: 13, topic: "Câu gián tiếp (Suggest + that)",
+                original: "\"Let's organize a charity fair next month,\" said Lan.",
+                prefix: "Lan suggested that",
+                answers: ["we should organize a charity fair the next month", "we organize a charity fair the next month", "we should organize a charity fair the following month"],
+                explanation: "Cấu trúc: Let's + V ⇔ S + suggested that + S + (should) + V(bare)."
+            },
+            {
+                id: 127, set: 13, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If we don't save energy, we will face a shortage soon.",
+                prefix: "Unless we",
+                answers: ["save energy, we will face a shortage soon"],
+                explanation: "Unless = If ... not. Khi chuyển sang 'Unless', bỏ 'don't' và giữ nguyên động từ."
+            },
+            {
+                id: 128, set: 13, topic: "So sánh nhất ↔ HTHT",
+                original: "This is the most delicious pho I have ever eaten.",
+                prefix: "I have never",
+                answers: ["eaten a more delicious pho than this", "eaten more delicious pho than this", "eaten such delicious pho before"],
+                explanation: "This is the most adj N + S + have ever + V3/ed ⇔ S + have never + V3/ed + a more adj N + than this."
+            },
+            {
+                id: 129, set: 13, topic: "Cấu trúc Pay attention to",
+                original: "You should listen carefully to the teacher's instructions.",
+                prefix: "You should pay",
+                answers: ["attention to the teacher's instructions", "close attention to the teacher's instructions"],
+                explanation: "listen carefully to ⇔ pay (close) attention to (chú ý đến)."
+            },
+            {
+                id: 130, set: 13, topic: "Cấu trúc Too ... to ↔ So ... that",
+                original: "The water is too cold for the children to swim in.",
+                prefix: "The water is so",
+                answers: ["cold that the children can't swim in it", "cold that the children cannot swim in it"],
+                explanation: "S + be + too + adj + for O + to V ⇔ S + be + so + adj + that + S + can't/cannot + V + it."
+            },
+
+            // ĐỀ 14: DẠNG ĐỀ QUEN THUỘC HẢI PHÒNG 2 (Câu 131–140)
+            {
+                id: 131, set: 14, topic: "Bị động đặc biệt (It is known that)",
+                original: "People know that Ha Long Bay is a World Natural Heritage site.",
+                prefix: "Ha Long Bay is known",
+                answers: ["to be a World Natural Heritage site"],
+                explanation: "Bị động với động từ tường thuật cùng thì hiện tại: S + be + known + to + V(bare)."
+            },
+            {
+                id: 132, set: 14, topic: "Câu bị động với Need",
+                original: "Your bicycle needs repairing before the trip.",
+                prefix: "Your bicycle needs",
+                answers: ["to be repaired before the trip"],
+                explanation: "Chủ ngữ là vật: need + V-ing ⇔ need + to be + V3/ed (cần được sửa chữa)."
+            },
+            {
+                id: 133, set: 14, topic: "Cấu trúc Prevent from",
+                original: "Bad weather didn't allow us to go fishing yesterday.",
+                prefix: "Bad weather prevented",
+                answers: ["us from going fishing yesterday"],
+                explanation: "prevent + O + from + V-ing (ngăn cản ai làm gì)."
+            },
+            {
+                id: 134, set: 14, topic: "Câu gián tiếp (Apologize)",
+                original: "\"I'm sorry I was late for class,\" said Minh to the teacher.",
+                prefix: "Minh apologized",
+                answers: ["to the teacher for being late for class", "for being late for class"],
+                explanation: "apologize (to sb) for + V-ing (xin lỗi ai vì việc gì)."
+            },
+            {
+                id: 135, set: 14, topic: "Câu gián tiếp (Warn)",
+                original: "\"Don't play near the deep lake,\" the man said to the kids.",
+                prefix: "The man warned",
+                answers: ["the kids not to play near the deep lake"],
+                explanation: "warn + O + not to V (cảnh báo ai không làm gì)."
+            },
+            {
+                id: 136, set: 14, topic: "Câu điều kiện loại 2 (Without)",
+                original: "If we didn't have electricity, our lives would be very difficult.",
+                prefix: "Without",
+                answers: ["electricity, our lives would be very difficult"],
+                explanation: "Without + N = If we didn't have + N (câu điều kiện loại 2)."
+            },
+            {
+                id: 137, set: 14, topic: "So sánh kép",
+                original: "As the city gets more crowded, the traffic becomes worse.",
+                prefix: "The more",
+                answers: ["crowded the city gets, the worse the traffic becomes"],
+                explanation: "So sánh kép: The + so sánh hơn + S + V, the + so sánh hơn + S + V."
+            },
+            {
+                id: 138, set: 14, topic: "Cấu trúc Spend ↔ Take",
+                original: "It took her three hours to finish the painting.",
+                prefix: "She spent",
+                answers: ["three hours finishing the painting"],
+                explanation: "It took + O + time + to V ⇔ S + spent + time + V-ing."
+            },
+            {
+                id: 139, set: 14, topic: "Cấu trúc Used to",
+                original: "There was a big banyan tree near my school, but now there isn't.",
+                prefix: "There used",
+                answers: ["to be a big banyan tree near my school"],
+                explanation: "There used to be + N (trước đây từng có...)."
+            },
+            {
+                id: 140, set: 14, topic: "Liên từ (Although ↔ In spite of)",
+                original: "Although she was very tired, she stayed up late to study.",
+                prefix: "In spite of",
+                answers: ["being very tired, she stayed up late to study", "her tiredness, she stayed up late to study"],
+                explanation: "Although + S + V ⇔ In spite of + V-ing / Noun phrase."
+            },
+
+            // ĐỀ 15: DẠNG CƠ BẢN FORMAT 2026 - PHẦN 1 (Câu 141–150)
+            {
+                id: 141, set: 15, topic: "Quá khứ đơn ↔ HTHT",
+                original: "We started using this new textbook two years ago.",
+                prefix: "We have",
+                answers: ["used this new textbook for two years", "been using this new textbook for two years"],
+                explanation: "S + started + V-ing + time + ago ⇔ S + have/has + V3/ed + for + time."
+            },
+            {
+                id: 142, set: 15, topic: "Câu bị động (Hiện tại đơn)",
+                original: "Farmers grow a lot of rice in the Mekong Delta.",
+                prefix: "A lot of rice",
+                answers: ["is grown in the Mekong Delta", "is grown in the Mekong Delta by farmers"],
+                explanation: "Bị động hiện tại đơn: O (số ít/không đếm được) + is + V3/ed."
+            },
+            {
+                id: 143, set: 15, topic: "Câu gián tiếp (Statement)",
+                original: "\"I am reading an interesting book now,\" said Lan.",
+                prefix: "Lan said that",
+                answers: ["she was reading an interesting book then"],
+                explanation: "Lùi thì hiện tại tiếp diễn (am reading → was reading), đổi 'I' → 'she', 'now' → 'then'."
+            },
+            {
+                id: 144, set: 15, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If he doesn't leave now, he will be late for school.",
+                prefix: "Unless",
+                answers: ["he leaves now, he will be late for school"],
+                explanation: "Unless = If ... not. Khi đổi sang 'Unless', bỏ 'doesn't' và chia động từ 'leaves'."
+            },
+            {
+                id: 145, set: 15, topic: "Câu ước (Wish - Hiện tại)",
+                original: "It's a pity I don't know her phone number.",
+                prefix: "I wish",
+                answers: ["I knew her phone number"],
+                explanation: "Ước trái với hiện tại: S + wish + S + V2/ed (don't know → knew)."
+            },
+            {
+                id: 146, set: 15, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although the test was difficult, many students got good marks.",
+                prefix: "Despite",
+                answers: ["the difficult test, many students got good marks"],
+                explanation: "Although + S + V (the test was difficult) ⇔ Despite + Noun phrase (the difficult test)."
+            },
+            {
+                id: 147, set: 15, topic: "So sánh hơn ↔ So sánh không bằng",
+                original: "Lan is taller than her younger sister.",
+                prefix: "Lan's younger sister is not",
+                answers: ["as tall as Lan", "so tall as Lan", "as tall as her"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 148, set: 15, topic: "Cấu trúc Spend ↔ Take",
+                original: "She spends thirty minutes walking in the park every morning.",
+                prefix: "It takes her",
+                answers: ["thirty minutes to walk in the park every morning"],
+                explanation: "S + spend(s) + time + V-ing ⇔ It takes + O + time + to V."
+            },
+            {
+                id: 149, set: 15, topic: "Mệnh đề quan hệ (Who)",
+                original: "The girl is my best friend. She won the English speaking contest.",
+                prefix: "The girl who",
+                answers: ["won the English speaking contest is my best friend"],
+                explanation: "Dùng đại từ quan hệ 'who' thay cho 'She' đứng ngay sau 'The girl'."
+            },
+            {
+                id: 150, set: 15, topic: "Cấu trúc Used to",
+                original: "When I was small, I always went fishing with my grandpa.",
+                prefix: "When I was small, I used",
+                answers: ["to go fishing with my grandpa"],
+                explanation: "Thói quen trong quá khứ: used to + V(bare-infinitive)."
+            },
+
+            // ĐỀ 16: DẠNG CƠ BẢN FORMAT 2026 - PHẦN 2 (Câu 151–160)
+            {
+                id: 151, set: 16, topic: "Quá khứ đơn ↔ HTHT (The last time)",
+                original: "The last time we met him was in 2023.",
+                prefix: "We haven't",
+                answers: ["met him since 2023", "seen him since 2023"],
+                explanation: "The last time + S + V2/ed + was + in + năm ⇔ S + haven't/hasn't + V3/ed + since + năm."
+            },
+            {
+                id: 152, set: 16, topic: "Câu bị động (Quá khứ đơn)",
+                original: "My father planted these trees two years ago.",
+                prefix: "These trees",
+                answers: ["were planted by my father two years ago", "were planted two years ago by my father"],
+                explanation: "Bị động quá khứ đơn: O (số nhiều) + were + V3/ed + by O."
+            },
+            {
+                id: 153, set: 16, topic: "Câu gián tiếp (Yes/No)",
+                original: "\"Are you going to Ha Noi tomorrow?\" Nam asked me.",
+                prefix: "Nam asked me",
+                answers: ["if I was going to Ha Noi the next day", "whether I was going to Ha Noi the next day", "if I was going to Ha Noi the following day"],
+                explanation: "Câu hỏi Yes/No: S + asked + O + if/whether + S + V (lùi thì 'are going' → 'was going', đổi 'tomorrow' → 'the next day')."
+            },
+            {
+                id: 154, set: 16, topic: "Câu điều kiện loại 2",
+                original: "She doesn't have free time, so she can't join our club.",
+                prefix: "If she",
+                answers: ["had free time, she could join our club", "had free time, she would join our club"],
+                explanation: "Điều kiện loại 2 trái với hiện tại: If + S + V2/ed (had), S + could/would + V."
+            },
+            {
+                id: 155, set: 16, topic: "Lời đề nghị (Suggest)",
+                original: "\"Why don't we plant more trees around our school?\" said Minh.",
+                prefix: "Minh suggested",
+                answers: ["planting more trees around our school", "that we should plant more trees around our school"],
+                explanation: "Why don't we + V? ⇔ S + suggested + V-ing."
+            },
+            {
+                id: 156, set: 16, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because the road was slippery, the driver drove very slowly.",
+                prefix: "Because of",
+                answers: ["the slippery road, the driver drove very slowly"],
+                explanation: "Because + S + V (the road was slippery) ⇔ Because of + Noun phrase (the slippery road)."
+            },
+            {
+                id: 157, set: 16, topic: "Too ... to ↔ So ... that",
+                original: "The bag is too heavy for the little girl to carry.",
+                prefix: "The bag is so",
+                answers: ["heavy that the little girl can't carry it", "heavy that the little girl cannot carry it"],
+                explanation: "too + adj + for O + to V ⇔ so + adj + that + S + can't/cannot + V + it."
+            },
+            {
+                id: 158, set: 16, topic: "Câu bị động (Modal verb)",
+                original: "Students should finish their homework before class.",
+                prefix: "Their homework",
+                answers: ["should be finished before class", "should be finished by students before class"],
+                explanation: "Bị động với động từ khuyết thiếu: should + be + V3/ed."
+            },
+            {
+                id: 159, set: 16, topic: "Mệnh đề quan hệ (Which)",
+                original: "I bought a new bike yesterday. It is very comfortable.",
+                prefix: "The new bike which",
+                answers: ["I bought yesterday is very comfortable"],
+                explanation: "Dùng đại từ quan hệ 'which' thay thế cho danh từ chỉ vật 'It'."
+            },
+            {
+                id: 160, set: 16, topic: "So sánh nhất",
+                original: "No river in the world is longer than the Nile.",
+                prefix: "The Nile is",
+                answers: ["the longest river in the world"],
+                explanation: "Chuyển từ so sánh hơn phủ định (No ... longer than) sang so sánh nhất (the longest)."
+            },
+
+            // ĐỀ 17: DẠNG CƠ BẢN FORMAT 2026 - PHẦN 3 (Câu 161–170)
+            {
+                id: 161, set: 17, topic: "Quá khứ đơn ↔ HTHT (Began/Started)",
+                original: "He began playing the guitar when he was ten years old.",
+                prefix: "He has",
+                answers: ["played the guitar since he was ten years old", "been playing the guitar since he was ten years old"],
+                explanation: "S + began/started + V-ing + when + mệnh đề ⇔ S + have/has + V3/ed + since + mệnh đề."
+            },
+            {
+                id: 162, set: 17, topic: "Câu bị động (Hiện tại tiếp diễn)",
+                original: "They are repairing the main road to the city center.",
+                prefix: "The main road to the city center",
+                answers: ["is being repaired"],
+                explanation: "Bị động thì hiện tại tiếp diễn: O + am/is/are + being + V3/ed."
+            },
+            {
+                id: 163, set: 17, topic: "Câu gián tiếp (Wh-question)",
+                original: "\"What time does the train leave?\" the tourist asked me.",
+                prefix: "The tourist asked me",
+                answers: ["what time the train left"],
+                explanation: "Câu hỏi Wh gián tiếp: S + asked + O + Wh-word + S + V (bỏ trợ động từ 'does', lùi thì 'leave' → 'left')."
+            },
+            {
+                id: 164, set: 17, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If you don't water these flowers regularly, they will die.",
+                prefix: "Unless",
+                answers: ["you water these flowers regularly, they will die"],
+                explanation: "Unless = If ... not. Khi chuyển sang 'Unless', bỏ 'don't' và giữ nguyên động từ."
+            },
+            {
+                id: 165, set: 17, topic: "Câu ước (Wish - Can/Could)",
+                original: "I'm sorry I can't attend your birthday party tonight.",
+                prefix: "I wish",
+                answers: ["I could attend your birthday party tonight"],
+                explanation: "Ước khả năng không có thật ở hiện tại: lùi thì 'can't' → 'could'."
+            },
+            {
+                id: 166, set: 17, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although she felt unwell, she still went to school.",
+                prefix: "Despite",
+                answers: ["feeling unwell, she still went to school"],
+                explanation: "Although + S + V ⇔ Despite + V-ing (cùng chủ ngữ 'she')."
+            },
+            {
+                id: 167, set: 17, topic: "So sánh bằng",
+                original: "My new phone is more expensive than my old one.",
+                prefix: "My old phone is not",
+                answers: ["as expensive as my new one", "so expensive as my new one"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 168, set: 17, topic: "Cấu trúc Spend ↔ Take",
+                original: "It took us two hours to travel from Hai Phong to Ha Noi.",
+                prefix: "We spent",
+                answers: ["two hours traveling from Hai Phong to Ha Noi", "two hours travelling from Hai Phong to Ha Noi"],
+                explanation: "It took + O + time + to V ⇔ S + spent + time + V-ing."
+            },
+            {
+                id: 169, set: 17, topic: "Mệnh đề quan hệ (Who)",
+                original: "The doctor is very friendly. He examined me yesterday.",
+                prefix: "The doctor who",
+                answers: ["examined me yesterday is very friendly"],
+                explanation: "Dùng đại từ quan hệ 'who' thay thế cho 'He' đứng ngay sau 'The doctor'."
+            },
+            {
+                id: 170, set: 17, topic: "Cấu trúc Used to",
+                original: "She no longer lives in that small village.",
+                prefix: "She used",
+                answers: ["to live in that small village"],
+                explanation: "S + no longer + V(s/es) ⇔ S + used to + V(bare) (đã từng làm gì, nay không còn nữa)."
+            },
+
+            // ĐỀ 18: DẠNG CƠ BẢN FORMAT 2026 - PHẦN 4 (Câu 171–180)
+            {
+                id: 171, set: 18, topic: "Quá khứ đơn ↔ HTHT (It's... since)",
+                original: "She hasn't written to her pen pal for six months.",
+                prefix: "It's six months",
+                answers: ["since she last wrote to her pen pal", "since she wrote to her pen pal"],
+                explanation: "S + hasn't/haven't + V3/ed + for + time ⇔ It is + time + since + S + (last) + V2/ed."
+            },
+            {
+                id: 172, set: 18, topic: "Câu bị động (Tương lai đơn)",
+                original: "They will open a new library in our school next month.",
+                prefix: "A new library",
+                answers: ["will be opened in our school next month"],
+                explanation: "Bị động thì tương lai đơn: O + will be + V3/ed."
+            },
+            {
+                id: 173, set: 18, topic: "Câu gián tiếp (Yêu cầu lịch sự)",
+                original: "\"Please keep silent in the library,\" the librarian said to us.",
+                prefix: "The librarian asked us",
+                answers: ["to keep silent in the library"],
+                explanation: "Cấu trúc tường thuật câu mệnh lệnh/yêu cầu: ask/tell + O + to V."
+            },
+            {
+                id: 174, set: 18, topic: "Câu điều kiện loại 2",
+                original: "He doesn't know her address, so he can't send her an invitation.",
+                prefix: "If he",
+                answers: ["knew her address, he could send her an invitation", "knew her address, he would send her an invitation"],
+                explanation: "Câu điều kiện loại 2 trái với hiện tại: If + S + V2/ed (knew), S + could/would + V."
+            },
+            {
+                id: 175, set: 18, topic: "Cấu trúc Too ... to ↔ Not enough",
+                original: "This shirt is too small for him to wear.",
+                prefix: "This shirt is not",
+                answers: ["big enough for him to wear", "large enough for him to wear"],
+                explanation: "too + adj + to V ⇔ not + adj (trái nghĩa: small → big/large) + enough + for O + to V."
+            },
+            {
+                id: 176, set: 18, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because he worked hard, he got a promotion.",
+                prefix: "Because of",
+                answers: ["his hard work, he got a promotion", "working hard, he got a promotion"],
+                explanation: "Because + S + V (he worked hard) ⇔ Because of + Noun phrase / V-ing (his hard work / working hard)."
+            },
+            {
+                id: 177, set: 18, topic: "Câu bị động (HTHT)",
+                original: "The students have decorated the classroom for Teachers' Day.",
+                prefix: "The classroom",
+                answers: ["has been decorated for Teachers' Day by the students", "has been decorated by the students for Teachers' Day", "has been decorated for Teachers' Day"],
+                explanation: "Bị động hiện tại hoàn thành: O (số ít) + has been + V3/ed (+ by O)."
+            },
+            {
+                id: 178, set: 18, topic: "So sánh nhất",
+                original: "No city in Vietnam is bigger than Ho Chi Minh City.",
+                prefix: "Ho Chi Minh City is",
+                answers: ["the biggest city in Vietnam"],
+                explanation: "Chuyển từ so sánh hơn phủ định (No ... bigger than) sang so sánh nhất (the biggest)."
+            },
+            {
+                id: 179, set: 18, topic: "Câu gián tiếp (Statement)",
+                original: "\"We are going to visit Cat Ba Island next week,\" they said.",
+                prefix: "They said that",
+                answers: ["they were going to visit Cat Ba Island the next week", "they were going to visit Cat Ba Island the following week"],
+                explanation: "Đổi 'We' → 'they', lùi thì 'are going' → 'were going', 'next week' → 'the next week / the following week'."
+            },
+            {
+                id: 180, set: 18, topic: "Liên từ (So ↔ Because)",
+                original: "The exam was very easy, so all students finished it early.",
+                prefix: "Because the exam",
+                answers: ["was very easy, all students finished it early"],
+                explanation: "Nguyên nhân, so + kết quả ⇔ Because + nguyên nhân, kết quả."
+            },
+
+            // ĐỀ 19: DẠNG CƠ BẢN TỔNG HỢP - PHẦN 5 (Câu 181–190)
+            {
+                id: 181, set: 19, topic: "Quá khứ đơn ↔ HTHT",
+                original: "She began learning to swim three months ago.",
+                prefix: "She has",
+                answers: ["learned to swim for three months", "learnt to swim for three months", "been learning to swim for three months"],
+                explanation: "S + began/started + V-ing + time + ago ⇔ S + have/has + V3/ed + for + time."
+            },
+            {
+                id: 182, set: 19, topic: "Câu bị động (Hiện tại đơn)",
+                original: "They clean the classroom every afternoon.",
+                prefix: "The classroom",
+                answers: ["is cleaned every afternoon"],
+                explanation: "Bị động thì hiện tại đơn: O (số ít) + is + V3/ed (bỏ 'by them')."
+            },
+            {
+                id: 183, set: 19, topic: "Câu gián tiếp (Statement)",
+                original: "\"I like playing badminton after school,\" said Minh.",
+                prefix: "Minh said that",
+                answers: ["he liked playing badminton after school"],
+                explanation: "Đổi 'I' → 'he', lùi thì hiện tại đơn ('like' → 'liked')."
+            },
+            {
+                id: 184, set: 19, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If you don't study hard, you will fail the test.",
+                prefix: "Unless",
+                answers: ["you study hard, you will fail the test"],
+                explanation: "Unless = If ... not. Khi đổi sang 'Unless', bỏ 'don't' và giữ nguyên động từ."
+            },
+            {
+                id: 185, set: 19, topic: "Câu ước (Wish - Hiện tại)",
+                original: "I don't have a sister to play with.",
+                prefix: "I wish",
+                answers: ["I had a sister to play with"],
+                explanation: "Ước trái với hiện tại: S + wish + S + V2/ed (don't have → had)."
+            },
+            {
+                id: 186, set: 19, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although he was tired, he finished his homework on time.",
+                prefix: "Despite",
+                answers: ["being tired, he finished his homework on time", "his tiredness, he finished his homework on time"],
+                explanation: "Although + S + V ⇔ Despite + V-ing / Noun phrase."
+            },
+            {
+                id: 187, set: 19, topic: "So sánh bằng",
+                original: "My house is bigger than Nam's house.",
+                prefix: "Nam's house is not",
+                answers: ["as big as my house", "so big as my house", "as big as mine"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 188, set: 19, topic: "Cấu trúc Spend ↔ Take",
+                original: "It takes Nam fifteen minutes to walk to school.",
+                prefix: "Nam spends",
+                answers: ["fifteen minutes walking to school"],
+                explanation: "It takes + O + time + to V ⇔ S + spend(s) + time + V-ing."
+            },
+            {
+                id: 189, set: 19, topic: "Mệnh đề quan hệ (Who)",
+                original: "The woman is my aunt. She is wearing a red dress.",
+                prefix: "The woman who",
+                answers: ["is wearing a red dress is my aunt"],
+                explanation: "Dùng đại từ quan hệ 'who' thay cho 'She' đứng ngay sau 'The woman'."
+            },
+            {
+                id: 190, set: 19, topic: "Cấu trúc Used to",
+                original: "When he was a child, he often flew kites in the field.",
+                prefix: "When he was a child, he used",
+                answers: ["to fly kites in the field"],
+                explanation: "Thói quen trong quá khứ: used to + V(bare-infinitive)."
+            },
+
+            // ĐỀ 20: DẠNG CƠ BẢN TỔNG HỢP - PHẦN 6 (Câu 191–200)
+            {
+                id: 191, set: 20, topic: "Quá khứ đơn ↔ HTHT (The last time)",
+                original: "The last time I visited Ha Noi was two years ago.",
+                prefix: "I haven't",
+                answers: ["visited Ha Noi for two years"],
+                explanation: "The last time + S + V2/ed + was + time + ago ⇔ S + haven't/hasn't + V3/ed + for + time."
+            },
+            {
+                id: 192, set: 20, topic: "Câu bị động (Quá khứ đơn)",
+                original: "They built a new hospital in my city last year.",
+                prefix: "A new hospital",
+                answers: ["was built in my city last year"],
+                explanation: "Bị động quá khứ đơn: O (số ít) + was + V3/ed."
+            },
+            {
+                id: 193, set: 20, topic: "Câu gián tiếp (Yes/No)",
+                original: "\"Do you live near your school?\" Hoa asked me.",
+                prefix: "Hoa asked me",
+                answers: ["if I lived near my school", "whether I lived near my school"],
+                explanation: "Câu hỏi Yes/No gián tiếp: S + asked + O + if/whether + S + V (lùi thì 'live' → 'lived')."
+            },
+            {
+                id: 194, set: 20, topic: "Câu điều kiện loại 2",
+                original: "Because I don't have a bicycle, I walk to school.",
+                prefix: "If I",
+                answers: ["had a bicycle, I wouldn't walk to school", "had a bicycle, I would not walk to school"],
+                explanation: "Điều kiện loại 2 trái với hiện tại: If + S + V2/ed (had), S + wouldn't/would not + V."
+            },
+            {
+                id: 195, set: 20, topic: "Lời đề nghị (Suggest)",
+                original: "\"Let's go camping this Sunday,\" said Phong.",
+                prefix: "Phong suggested",
+                answers: ["going camping that Sunday", "that we should go camping that Sunday"],
+                explanation: "Let's + V ⇔ S + suggested + V-ing (đổi 'this Sunday' → 'that Sunday')."
+            },
+            {
+                id: 196, set: 20, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because it was raining heavily, we stayed at home.",
+                prefix: "Because of",
+                answers: ["the heavy rain, we stayed at home", "raining heavily, we stayed at home"],
+                explanation: "Because + S + V ⇔ Because of + Noun phrase / V-ing."
+            },
+            {
+                id: 197, set: 20, topic: "Too ... to ↔ Enough",
+                original: "He is too short to reach the top shelf.",
+                prefix: "He is not",
+                answers: ["tall enough to reach the top shelf"],
+                explanation: "too + adj + to V ⇔ not + adj (trái nghĩa: short → tall) + enough + to V."
+            },
+            {
+                id: 198, set: 20, topic: "Câu bị động (Modal verb)",
+                original: "We must keep our school clean and green.",
+                prefix: "Our school",
+                answers: ["must be kept clean and green"],
+                explanation: "Bị động với động từ khuyết thiếu: must + be + V3/ed."
+            },
+            {
+                id: 199, set: 20, topic: "Mệnh đề quan hệ (Which)",
+                original: "The dress is very beautiful. She bought it yesterday.",
+                prefix: "The dress which",
+                answers: ["she bought yesterday is very beautiful"],
+                explanation: "Dùng đại từ quan hệ 'which' thay thế cho tân ngữ chỉ vật 'it'."
+            },
+            {
+                id: 200, set: 20, topic: "So sánh nhất",
+                original: "No mountain in Vietnam is higher than Fansipan.",
+                prefix: "Fansipan is",
+                answers: ["the highest mountain in Vietnam"],
+                explanation: "Chuyển từ so sánh hơn phủ định (No ... higher than) sang so sánh nhất (the highest)."
+            },
+
+            // ĐỀ 21: CÂU CHẺ, NEITHER...NOR, HAD BETTER (Câu 201–210)
+            {
+                id: 201, set: 21, topic: "Câu chẻ nhấn mạnh (Chủ ngữ)",
+                original: "My brother repaired the broken bike yesterday.",
+                prefix: "It was my brother",
+                answers: ["who repaired the broken bike yesterday", "that repaired the broken bike yesterday"],
+                explanation: "Cấu trúc câu chẻ nhấn mạnh chủ ngữ quá khứ: It was + S (người) + who/that + V + O."
+            },
+            {
+                id: 202, set: 21, topic: "Câu chẻ nhấn mạnh (Tân ngữ)",
+                original: "I bought this dictionary at the bookstore near my school.",
+                prefix: "It was this dictionary",
+                answers: ["that I bought at the bookstore near my school"],
+                explanation: "Cấu trúc câu chẻ nhấn mạnh tân ngữ chỉ vật: It was + O (vật) + that + S + V."
+            },
+            {
+                id: 203, set: 21, topic: "Cấu trúc Neither ... nor",
+                original: "Lan doesn't like coffee, and Hoa doesn't like coffee either.",
+                prefix: "Neither Lan",
+                answers: ["nor Hoa likes coffee"],
+                explanation: "Neither + S1 + nor + S2 + V (chia theo chủ ngữ S2 gần động từ nhất: Hoa → likes)."
+            },
+            {
+                id: 204, set: 21, topic: "Cấu trúc Both ... and",
+                original: "Tom is good at English. He is also good at Math.",
+                prefix: "Tom is both",
+                answers: ["good at English and good at Math", "good at English and Math"],
+                explanation: "Cấu trúc: Both + A + and + B (vừa... vừa...)."
+            },
+            {
+                id: 205, set: 21, topic: "Cấu trúc Had better",
+                original: "You should take an umbrella because it might rain.",
+                prefix: "You had better",
+                answers: ["take an umbrella because it might rain"],
+                explanation: "should + V ⇔ had better + V(bare-infinitive) (nên làm gì)."
+            },
+            {
+                id: 206, set: 21, topic: "Cấu trúc Have no intention of",
+                original: "I don't intend to buy a new phone this year.",
+                prefix: "I have no intention",
+                answers: ["of buying a new phone this year"],
+                explanation: "not intend to V ⇔ have no intention of + V-ing (không có ý định làm gì)."
+            },
+            {
+                id: 207, set: 21, topic: "Cấu trúc Make up one's mind",
+                original: "She decided to study abroad after graduating from high school.",
+                prefix: "She made up",
+                answers: ["her mind to study abroad after graduating from high school"],
+                explanation: "decide to V ⇔ make up one's mind to V (quyết định làm gì)."
+            },
+            {
+                id: 208, set: 21, topic: "Cấu trúc Be famous for",
+                original: "Hai Phong is well-known for its flamboyant flowers.",
+                prefix: "Hai Phong is famous",
+                answers: ["for its flamboyant flowers"],
+                explanation: "be well-known for = be famous for (nổi tiếng về điều gì)."
+            },
+            {
+                id: 209, set: 21, topic: "Cấu trúc It's impossible",
+                original: "We can't finish this huge project in just one day.",
+                prefix: "It's impossible",
+                answers: ["for us to finish this huge project in just one day", "to finish this huge project in just one day"],
+                explanation: "S + can't + V ⇔ It's impossible (for O) + to V (không thể làm gì)."
+            },
+            {
+                id: 210, set: 21, topic: "Cấu trúc Can't afford",
+                original: "She doesn't have enough money to buy that laptop.",
+                prefix: "She can't afford",
+                answers: ["to buy that laptop", "that laptop"],
+                explanation: "not have enough money to V ⇔ can't afford + to V / N (không đủ tiền mua gì)."
+            },
+
+            // ĐỀ 22: MỤC ĐÍCH, INSTEAD OF, FIND/MAKE (Câu 211–220)
+            {
+                id: 211, set: 22, topic: "Mệnh đề chỉ mục đích (So that ↔ In order to)",
+                original: "He got up early so that he could catch the first bus.",
+                prefix: "He got up early in order",
+                answers: ["to catch the first bus"],
+                explanation: "so that + S + could/can + V ⇔ in order to / so as to + V (cùng chủ ngữ)."
+            },
+            {
+                id: 212, set: 22, topic: "Cấu trúc Instead of",
+                original: "He didn't go to the party; he stayed at home and watched TV.",
+                prefix: "Instead of",
+                answers: ["going to the party, he stayed at home and watched TV"],
+                explanation: "Instead of + V-ing / N (thay vì làm gì)."
+            },
+            {
+                id: 213, set: 22, topic: "Cấu trúc Find + it + adj + to V",
+                original: "Learning English grammar is very interesting for me.",
+                prefix: "I find it",
+                answers: ["very interesting to learn English grammar", "interesting to learn English grammar"],
+                explanation: "V-ing + be + adj + for O ⇔ S + find + it + adj + to V."
+            },
+            {
+                id: 214, set: 22, topic: "Cấu trúc Make + O + adj",
+                original: "I became very happy when I heard the good news.",
+                prefix: "The good news made",
+                answers: ["me very happy", "me happy"],
+                explanation: "make + O + adj (khiến ai đó trở nên như thế nào)."
+            },
+            {
+                id: 215, set: 22, topic: "Cấu trúc Be about to",
+                original: "The plane is going to take off in a few minutes.",
+                prefix: "The plane is about",
+                answers: ["to take off in a few minutes"],
+                explanation: "be about to + V (sắp sửa làm gì)."
+            },
+            {
+                id: 216, set: 22, topic: "Cấu trúc Rather than",
+                original: "I prefer walking to school to going by bus.",
+                prefix: "I'd rather",
+                answers: ["walk to school than go by bus"],
+                explanation: "prefer V-ing to V-ing ⇔ would rather ('d rather) + V + than + V."
+            },
+            {
+                id: 217, set: 22, topic: "Cấu trúc As well as",
+                original: "Both Minh and Nam are excellent students.",
+                prefix: "Minh, as well as",
+                answers: ["Nam, is an excellent student"],
+                explanation: "S1, as well as S2, + V (động từ chia theo chủ ngữ S1 đứng trước: Minh → is)."
+            },
+            {
+                id: 218, set: 22, topic: "Cấu trúc Either ... or",
+                original: "We can go to the beach, or we can go to the mountains.",
+                prefix: "We can either",
+                answers: ["go to the beach or go to the mountains", "go to the beach or the mountains"],
+                explanation: "either + A + or + B (hoặc là A hoặc là B)."
+            },
+            {
+                id: 219, set: 22, topic: "Cấu trúc Be surprised at",
+                original: "His sudden arrival surprised all of us.",
+                prefix: "All of us were",
+                answers: ["surprised at his sudden arrival"],
+                explanation: "be surprised at + N / V-ing (ngạc nhiên về điều gì)."
+            },
+            {
+                id: 220, set: 22, topic: "Đảo ngữ (Rarely)",
+                original: "She rarely visits her hometown because she is busy.",
+                prefix: "Rarely",
+                answers: ["does she visit her hometown because she is busy"],
+                explanation: "Đảo ngữ với trạng từ phủ định 'Rarely': Rarely + trợ động từ (does) + S + V."
+            },
+
+            // ĐỀ 23: GLOBAL SUCCESS 6–9 QUEN THUỘC 1 (Câu 221–230)
+            {
+                id: 221, set: 23, topic: "Quá khứ đơn ↔ HTHT (Global Success)",
+                original: "I started playing chess two years ago.",
+                prefix: "I have",
+                answers: ["played chess for two years", "been playing chess for two years"],
+                explanation: "S + started + V-ing + time + ago ⇔ S + have/has + V3/ed + for + time."
+            },
+            {
+                id: 222, set: 23, topic: "Câu bị động (Hiện tại đơn)",
+                original: "People celebrate Tet in Vietnam every year.",
+                prefix: "Tet",
+                answers: ["is celebrated in Vietnam every year"],
+                explanation: "Bị động thì hiện tại đơn: O (số ít) + is + V3/ed."
+            },
+            {
+                id: 223, set: 23, topic: "Câu gián tiếp (Statement)",
+                original: "\"I will help you with your homework,\" said Nam to me.",
+                prefix: "Nam told me that",
+                answers: ["he would help me with my homework"],
+                explanation: "Đổi 'I' → 'he', lùi thì 'will help' → 'would help', 'you' → 'me', 'your' → 'my'."
+            },
+            {
+                id: 224, set: 23, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If we don't protect forests, many animals will lose their homes.",
+                prefix: "Unless we",
+                answers: ["protect forests, many animals will lose their homes"],
+                explanation: "Unless = If ... not. Khi chuyển sang 'Unless', bỏ 'don't' và giữ nguyên động từ."
+            },
+            {
+                id: 225, set: 23, topic: "Câu ước (Wish - Hiện tại)",
+                original: "I'm sorry I don't live near the beach.",
+                prefix: "I wish",
+                answers: ["I lived near the beach"],
+                explanation: "Ước trái với hiện tại: S + wish + S + V2/ed (don't live → lived)."
+            },
+            {
+                id: 226, set: 23, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although the weather was bad, we went camping.",
+                prefix: "Despite",
+                answers: ["the bad weather, we went camping"],
+                explanation: "Although + S + V (the weather was bad) ⇔ Despite + Noun phrase (the bad weather)."
+            },
+            {
+                id: 227, set: 23, topic: "So sánh bằng",
+                original: "Ha Noi is older than Ho Chi Minh City.",
+                prefix: "Ho Chi Minh City is not",
+                answers: ["as old as Ha Noi", "so old as Ha Noi"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 228, set: 23, topic: "Cấu trúc Spend ↔ Take",
+                original: "It takes me thirty minutes to cycle to school.",
+                prefix: "I spend",
+                answers: ["thirty minutes cycling to school"],
+                explanation: "It takes + O + time + to V ⇔ S + spend(s) + time + V-ing."
+            },
+            {
+                id: 229, set: 23, topic: "Mệnh đề quan hệ (Who)",
+                original: "The boy is my cousin. He is wearing a blue cap.",
+                prefix: "The boy who",
+                answers: ["is wearing a blue cap is my cousin"],
+                explanation: "Dùng đại từ quan hệ 'who' thay thế cho 'He' đứng ngay sau 'The boy'."
+            },
+            {
+                id: 230, set: 23, topic: "Cấu trúc Used to",
+                original: "My grandpa often told us folk tales when we were young.",
+                prefix: "My grandpa used",
+                answers: ["to tell us folk tales when we were young"],
+                explanation: "Thói quen trong quá khứ: used to + V(bare-infinitive)."
+            },
+
+            // ĐỀ 24: GLOBAL SUCCESS 6–9 QUEN THUỘC 2 (Câu 231–240)
+            {
+                id: 231, set: 24, topic: "Quá khứ đơn ↔ HTHT (The last time)",
+                original: "The last time she visited Cat Ba was three years ago.",
+                prefix: "She hasn't",
+                answers: ["visited Cat Ba for three years"],
+                explanation: "The last time + S + V2/ed + was + time + ago ⇔ S + hasn't/haven't + V3/ed + for + time."
+            },
+            {
+                id: 232, set: 24, topic: "Câu bị động (Quá khứ đơn)",
+                original: "They built this school in 2010.",
+                prefix: "This school",
+                answers: ["was built in 2010"],
+                explanation: "Bị động quá khứ đơn: O (số ít) + was + V3/ed."
+            },
+            {
+                id: 233, set: 24, topic: "Câu gián tiếp (Yes/No)",
+                original: "\"Do you like traditional music?\" Mai asked me.",
+                prefix: "Mai asked me",
+                answers: ["if I liked traditional music", "whether I liked traditional music"],
+                explanation: "Câu hỏi Yes/No gián tiếp: S + asked + O + if/whether + S + V (lùi thì 'like' → 'liked')."
+            },
+            {
+                id: 234, set: 24, topic: "Câu điều kiện loại 2",
+                original: "He doesn't have enough time, so he can't join the volunteer team.",
+                prefix: "If he",
+                answers: ["had enough time, he could join the volunteer team", "had enough time, he would join the volunteer team"],
+                explanation: "Điều kiện loại 2 trái với hiện tại: If + S + V2/ed (had), S + could/would + V."
+            },
+            {
+                id: 235, set: 24, topic: "Lời đề nghị (Suggest)",
+                original: "\"Why don't we recycle plastic bottles?\" said Lan.",
+                prefix: "Lan suggested",
+                answers: ["recycling plastic bottles", "that we should recycle plastic bottles"],
+                explanation: "Why don't we + V? ⇔ S + suggested + V-ing."
+            },
+            {
+                id: 236, set: 24, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because the wind was strong, we couldn't fly kites.",
+                prefix: "Because of",
+                answers: ["the strong wind, we couldn't fly kites"],
+                explanation: "Because + S + V (the wind was strong) ⇔ Because of + Noun phrase (the strong wind)."
+            },
+            {
+                id: 237, set: 24, topic: "Too ... to ↔ Enough",
+                original: "She is too young to travel alone.",
+                prefix: "She is not",
+                answers: ["old enough to travel alone"],
+                explanation: "too + adj + to V ⇔ not + adj (trái nghĩa: young → old) + enough + to V."
+            },
+            {
+                id: 238, set: 24, topic: "Câu bị động (Modal verb)",
+                original: "We should save water and electricity.",
+                prefix: "Water and electricity",
+                answers: ["should be saved"],
+                explanation: "Bị động với động từ khuyết thiếu: should + be + V3/ed."
+            },
+            {
+                id: 239, set: 24, topic: "Mệnh đề quan hệ (Which)",
+                original: "The lantern is very colorful. My sister made it yesterday.",
+                prefix: "The lantern which",
+                answers: ["my sister made yesterday is very colorful"],
+                explanation: "Dùng đại từ quan hệ 'which' thay thế cho tân ngữ chỉ vật 'it'."
+            },
+            {
+                id: 240, set: 24, topic: "So sánh nhất",
+                original: "No student in my group is smarter than Linh.",
+                prefix: "Linh is",
+                answers: ["the smartest student in my group"],
+                explanation: "Chuyển từ so sánh hơn phủ định (No ... smarter than) sang so sánh nhất (the smartest)."
+            },
+
+            // ĐỀ 25: GLOBAL SUCCESS 6–9 TỔNG KẾT 1 (Câu 241–250)
+            {
+                id: 241, set: 25, topic: "Quá khứ đơn ↔ HTHT",
+                original: "They began studying French four years ago.",
+                prefix: "They have",
+                answers: ["studied French for four years", "been studying French for four years"],
+                explanation: "S + began/started + V-ing + time + ago ⇔ S + have/has + V3/ed + for + time."
+            },
+            {
+                id: 242, set: 25, topic: "Câu bị động (Hiện tại đơn)",
+                original: "People eat banh chung during Tet in Vietnam.",
+                prefix: "Banh chung",
+                answers: ["is eaten during Tet in Vietnam"],
+                explanation: "Bị động thì hiện tại đơn: O (số ít/không đếm được) + is + V3/ed."
+            },
+            {
+                id: 243, set: 25, topic: "Câu gián tiếp (Statement)",
+                original: "\"I can play the piano very well,\" said Hoa.",
+                prefix: "Hoa said that",
+                answers: ["she could play the piano very well"],
+                explanation: "Đổi 'I' → 'she', lùi thì động từ khuyết thiếu 'can' → 'could'."
+            },
+            {
+                id: 244, set: 25, topic: "Câu điều kiện loại 1 (Unless)",
+                original: "If we don't hurry, we will miss the bus.",
+                prefix: "Unless we",
+                answers: ["hurry, we will miss the bus"],
+                explanation: "Unless = If ... not. Khi chuyển sang 'Unless', bỏ 'don't' và giữ nguyên động từ."
+            },
+            {
+                id: 245, set: 25, topic: "Câu ước (Wish - Hiện tại)",
+                original: "I'm sorry I don't have a computer at home.",
+                prefix: "I wish",
+                answers: ["I had a computer at home"],
+                explanation: "Ước trái với hiện tại: S + wish + S + V2/ed (don't have → had)."
+            },
+            {
+                id: 246, set: 25, topic: "Liên từ (Although ↔ Despite)",
+                original: "Although he is very rich, he lives simply.",
+                prefix: "Despite",
+                answers: ["being very rich, he lives simply", "his richness, he lives simply"],
+                explanation: "Although + S + V ⇔ Despite + V-ing / Noun phrase."
+            },
+            {
+                id: 247, set: 25, topic: "So sánh bằng",
+                original: "This laptop is cheaper than that one.",
+                prefix: "That laptop is not",
+                answers: ["as cheap as this one", "so cheap as this one"],
+                explanation: "Chuyển từ so sánh hơn sang so sánh không bằng: not as/so + adj + as."
+            },
+            {
+                id: 248, set: 25, topic: "Cấu trúc Spend ↔ Take",
+                original: "It took him two hours to repair the bicycle.",
+                prefix: "He spent",
+                answers: ["two hours repairing the bicycle"],
+                explanation: "It took + O + time + to V ⇔ S + spent + time + V-ing."
+            },
+            {
+                id: 249, set: 25, topic: "Mệnh đề quan hệ (Who)",
+                original: "The girl is my neighbor. She is singing on the stage.",
+                prefix: "The girl who",
+                answers: ["is singing on the stage is my neighbor"],
+                explanation: "Dùng đại từ quan hệ 'who' thay cho 'She' đứng ngay sau 'The girl'."
+            },
+            {
+                id: 250, set: 25, topic: "Cấu trúc Used to",
+                original: "My sister often played with dolls when she was little.",
+                prefix: "My sister used",
+                answers: ["to play with dolls when she was little"],
+                explanation: "Thói quen trong quá khứ: used to + V(bare-infinitive)."
+            },
+
+            // ĐỀ 26: GLOBAL SUCCESS 6–9 TỔNG KẾT 2 (Câu 251–260)
+            {
+                id: 251, set: 26, topic: "Quá khứ đơn ↔ HTHT (The last time)",
+                original: "The last time we visited Da Nang was two years ago.",
+                prefix: "We haven't",
+                answers: ["visited Da Nang for two years"],
+                explanation: "The last time + S + V2/ed + was + time + ago ⇔ S + haven't/hasn't + V3/ed + for + time."
+            },
+            {
+                id: 252, set: 26, topic: "Câu bị động (Quá khứ đơn)",
+                original: "Alexander Graham Bell invented the telephone in 1876.",
+                prefix: "The telephone",
+                answers: ["was invented by Alexander Graham Bell in 1876", "was invented in 1876 by Alexander Graham Bell"],
+                explanation: "Bị động quá khứ đơn: O (số ít) + was + V3/ed + by O."
+            },
+            {
+                id: 253, set: 26, topic: "Câu gián tiếp (Yes/No)",
+                original: "\"Can you speak English fluently?\" Tom asked me.",
+                prefix: "Tom asked me",
+                answers: ["if I could speak English fluently", "whether I could speak English fluently"],
+                explanation: "Câu hỏi Yes/No gián tiếp: S + asked + O + if/whether + S + V (lùi thì 'can' → 'could')."
+            },
+            {
+                id: 254, set: 26, topic: "Câu điều kiện loại 2",
+                original: "She doesn't study hard, so she doesn't get good marks.",
+                prefix: "If she",
+                answers: ["studied hard, she would get good marks"],
+                explanation: "Điều kiện loại 2 trái với hiện tại: If + S + V2/ed (studied), S + would + V."
+            },
+            {
+                id: 255, set: 26, topic: "Lời đề nghị (Suggest)",
+                original: "\"Let's clean up the school yard this afternoon,\" said Minh.",
+                prefix: "Minh suggested",
+                answers: ["cleaning up the school yard that afternoon", "that we should clean up the school yard that afternoon"],
+                explanation: "Let's + V ⇔ S + suggested + V-ing (đổi 'this afternoon' → 'that afternoon')."
+            },
+            {
+                id: 256, set: 26, topic: "Liên từ (Because ↔ Because of)",
+                original: "Because the traffic was bad, we arrived late.",
+                prefix: "Because of",
+                answers: ["the bad traffic, we arrived late"],
+                explanation: "Because + S + V (the traffic was bad) ⇔ Because of + Noun phrase (the bad traffic)."
+            },
+            {
+                id: 257, set: 26, topic: "Too ... to ↔ Enough",
+                original: "The coffee is too hot for me to drink.",
+                prefix: "The coffee is not",
+                answers: ["cool enough for me to drink", "cold enough for me to drink"],
+                explanation: "too + adj + to V ⇔ not + adj (trái nghĩa: hot → cool/cold) + enough + for O + to V."
+            },
+            {
+                id: 258, set: 26, topic: "Câu bị động (Modal verb)",
+                original: "We should recycle plastic bags to protect the environment.",
+                prefix: "Plastic bags",
+                answers: ["should be recycled to protect the environment"],
+                explanation: "Bị động với động từ khuyết thiếu: should + be + V3/ed."
+            },
+            {
+                id: 259, set: 26, topic: "Mệnh đề quan hệ (Which)",
+                original: "The book is on the table. It belongs to my teacher.",
+                prefix: "The book which",
+                answers: ["is on the table belongs to my teacher"],
+                explanation: "Dùng đại từ quan hệ 'which' thay thế cho 'It' đứng ngay sau 'The book'."
+            },
+            {
+                id: 260, set: 26, topic: "So sánh nhất",
+                original: "No lake in the world is deeper than Lake Baikal.",
+                prefix: "Lake Baikal is",
+                answers: ["the deepest lake in the world"],
+                explanation: "Chuyển từ so sánh hơn phủ định (No ... deeper than) sang so sánh nhất (the deepest)."
+            }
+        ];
+
+        // Trạng thái ứng dụng
+        let studentName = "";
+        let studentClass = "";
+        let currentQuestions = [];
+        let isSubmitted = false;
+        let timerInterval = null;
+        let timeLeftSeconds = 15 * 60;
+        let useTimer = true;
+        let showHint = true;
+
+        // Phần tử DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const startForm = document.getElementById('start-form');
+        const studentBadge = document.getElementById('student-badge');
+        const displayName = document.getElementById('display-name');
+        const timerBadge = document.getElementById('timer-badge');
+        const timerDisplay = document.getElementById('timer-display');
+        const questionsContainer = document.getElementById('questions-container');
+        const answeredCountEl = document.getElementById('answered-count');
+        const totalQuestionsCountEl = document.getElementById('total-questions-count');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitContainer = document.getElementById('submit-container');
+        const resultCard = document.getElementById('result-card');
+        const retryBtn = document.getElementById('retry-btn');
+        const newStudentBtn = document.getElementById('new-student-btn');
+        const toast = document.getElementById('toast-message');
+        const toastText = document.getElementById('toast-text');
+
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Chuẩn hóa chuỗi để so sánh đáp án tự luận công bằng hơn
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .replace(/’/g, "'")
+                .replace(/[.,!?;:"()]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function startTimer(minutes) {
+            stopTimer();
+            if (!useTimer) {
+                timerBadge.classList.add('hidden');
+                return;
+            }
+            timeLeftSeconds = minutes * 60;
+            timerBadge.classList.remove('hidden', 'bg-red-600');
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeLeftSeconds--;
+                updateTimerUI();
+                if (timeLeftSeconds <= 120 && timeLeftSeconds > 0) {
+                    timerBadge.classList.add('bg-red-600');
+                }
+                if (timeLeftSeconds <= 0) {
+                    stopTimer();
+                    showToast("Hết giờ! Hệ thống tự động nộp bài của bạn.");
+                    gradeQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            const mins = String(Math.floor(timeLeftSeconds / 60)).padStart(2, '0');
+            const secs = String(timeLeftSeconds % 60).padStart(2, '0');
+            timerDisplay.textContent = `${mins}:${secs}`;
+        }
+
+        // Bắt đầu làm bài
+        startForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value.trim();
+            const selectedSet = document.getElementById('set-select').value;
+
+            if (!nameInput) {
+                showToast("Vui lòng nhập họ và tên học sinh!");
+                return;
+            }
+
+            studentName = nameInput;
+            studentClass = classInput;
+            useTimer = document.getElementById('timer-toggle').checked;
+            showHint = document.getElementById('hint-toggle').checked;
+
+            if (selectedSet === 'all') {
+                currentQuestions = [...allQuestions];
+            } else {
+                currentQuestions = allQuestions.filter(q => q.set === parseInt(selectedSet));
+            }
+
+            displayName.textContent = studentClass ? `${studentName} (${studentClass})` : studentName;
+            totalQuestionsCountEl.textContent = currentQuestions.length;
+            answeredCountEl.textContent = 0;
+
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            studentBadge.classList.remove('hidden');
+            resultCard.classList.add('hidden');
+            submitContainer.classList.remove('hidden');
+
+            isSubmitted = false;
+            renderQuestions();
+            const mins = selectedSet === 'all' ? 390 : 15;
+            startTimer(mins);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function renderQuestions() {
+            questionsContainer.innerHTML = "";
+            currentQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.id = `card-${q.id}`;
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 transition";
+
+                const hintBadge = showHint
+                    ? `<span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-full">${q.topic}</span>`
+                    : "";
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="font-bold text-slate-500 text-sm">Câu ${idx + 1} / ${currentQuestions.length}</span>
+                        ${hintBadge}
+                    </div>
+                    <p class="font-semibold text-slate-800 text-sm sm:text-base mb-3">${q.original}</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <span class="font-bold text-indigo-800 whitespace-nowrap">→ ${q.prefix}</span>
+                        <input type="text" id="input-${q.id}" data-qid="${q.id}" placeholder="Nhập phần tiếp theo của câu..." autocomplete="off"
+                            class="answer-input flex-grow bg-white px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-slate-800 font-medium text-sm sm:text-base">
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden mt-4 p-4 rounded-xl border text-sm leading-relaxed"></div>
+                `;
+                questionsContainer.appendChild(card);
+            });
+
+            document.querySelectorAll('.answer-input').forEach(input => {
+                input.addEventListener('input', updateAnsweredCount);
+            });
+        }
+
+        function updateAnsweredCount() {
+            let count = 0;
+            currentQuestions.forEach(q => {
+                const val = document.getElementById(`input-${q.id}`).value.trim();
+                if (val.length > 0) count++;
+            });
+            answeredCountEl.textContent = count;
+        }
+
+        function gradeQuiz(isAuto = false) {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            stopTimer();
+
+            let correctCount = 0;
+            currentQuestions.forEach(q => {
+                const inputEl = document.getElementById(`input-${q.id}`);
+                const feedbackEl = document.getElementById(`feedback-${q.id}`);
+                const userVal = normalizeText(inputEl.value);
+                inputEl.disabled = true;
+
+                const isRight = q.answers.some(ans => normalizeText(ans) === userVal);
+                if (isRight) {
+                    correctCount++;
+                    inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    feedbackEl.className = "mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50/80 text-sm text-emerald-900 leading-relaxed";
+                    feedbackEl.innerHTML = `
+                        <p class="font-bold mb-1">✅ Chính xác!</p>
+                        <p><b>Đáp án chuẩn:</b> ${q.prefix} ${q.answers[0]}.</p>
+                        <p class="mt-1 text-slate-700"><b>Giải thích:</b> ${q.explanation}</p>
+                    `;
+                } else {
+                    inputEl.classList.add('border-red-400', 'bg-red-50', 'text-red-900');
+                    feedbackEl.className = "mt-4 p-4 rounded-xl border border-red-200 bg-red-50/80 text-sm text-red-900 leading-relaxed";
+                    feedbackEl.innerHTML = `
+                        <p class="font-bold mb-1">❌ Chưa chính xác!</p>
+                        <p><b>Đáp án gợi ý:</b> <span class="text-emerald-800 font-semibold">${q.prefix} ${q.answers[0]}.</span></p>
+                        <p class="mt-1 text-slate-700"><b>Giải thích:</b> ${q.explanation}</p>
+                    `;
+                }
+            });
+
+            const score = ((correctCount / currentQuestions.length) * 10).toFixed(1).replace(/\.0$/, '');
+            document.getElementById('result-student-info').textContent = studentClass
+                ? `${studentName} - ${studentClass}`
+                : studentName;
+            document.getElementById('score-number').textContent = score;
+            document.getElementById('score-detail').textContent = `Bạn đã viết đúng ${correctCount} / ${currentQuestions.length} câu.`;
+
+            let comment = "";
+            if (score >= 9) comment = "Xuất sắc! Bạn đã nắm cực chắc kỹ năng viết lại câu thi vào 10!";
+            else if (score >= 7.5) comment = "Làm tốt lắm! Xem lại các câu sai để đạt điểm tối đa nhé.";
+            else if (score >= 5) comment = "Khá ổn! Hãy ôn kỹ các cấu trúc ngữ pháp trong phần giải thích.";
+            else comment = "Cần luyện tập thêm nhé! Đừng nản, đọc kỹ giải thích rồi làm lại nào.";
+            document.getElementById('score-comment').textContent = comment;
+
+            resultCard.classList.remove('hidden');
+            submitContainer.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        submitBtn.addEventListener('click', () => gradeQuiz(false));
+
+        retryBtn.addEventListener('click', () => {
+            isSubmitted = false;
+            resultCard.classList.add('hidden');
+            submitContainer.classList.remove('hidden');
+            renderQuestions();
+            answeredCountEl.textContent = 0;
+            startTimer(currentQuestions.length > 10 ? 390 : 15);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        newStudentBtn.addEventListener('click', () => {
+            stopTimer();
+            isSubmitted = false;
+            quizScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            studentBadge.classList.add('hidden');
+            timerBadge.classList.add('hidden');
+        });
+
+        // Xuất file Word (.doc) chuẩn A4 kèm nhận diện Học Viện Minh Châu
+        document.getElementById('export-word-btn').addEventListener('click', () => {
+            let questionsHtml = "";
+            let answersHtml = "";
+
+            for (let s = 1; s <= 26; s++) {
+                const list = allQuestions.filter(q => q.set === s);
+                questionsHtml += `<h2 style="color:#3730a3; border-bottom:2px solid #3730a3; padding-bottom:4px; margin-top:20px; font-size:14pt;">ĐỀ ${s}: CÂU ${(s - 1) * 10 + 1} – ${s * 10} (10 câu)</h2>`;
+                answersHtml += `<h3 style="color:#3730a3; margin-top:16px; margin-bottom:6px; font-size:12pt;">ĐỀ ${s}: CÂU ${(s - 1) * 10 + 1} – ${s * 10}</h3>`;
+                answersHtml += `<table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:11pt;">
+                    <tr style="background-color:#e2e8f0;">
+                        <th style="border:1px solid #94a3b8; padding:6px; width:8%;">Câu</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; width:20%;">Chuyên đề</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; width:36%; text-align:left;">Đáp án chuẩn</th>
+                        <th style="border:1px solid #94a3b8; padding:6px; text-align:left;">Giải thích</th>
+                    </tr>`;
+
+                list.forEach(item => {
+                    questionsHtml += `
+                        <div style="margin-bottom:12px; font-size:11.5pt; line-height:1.5;">
+                            <p style="margin:3px 0;"><b>Câu ${item.id}</b> <i>(${item.topic})</i>: ${item.original}</p>
+                            <p style="margin:3px 0;">→ <b>${item.prefix}</b> ________________________________________________________.</p>
+                        </div>
+                    `;
+                    answersHtml += `
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:bold;">${item.id}</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${item.topic}</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold; color:#047857;">${item.prefix} ${item.answers[0]}.</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px;">${item.explanation}</td>
+                        </tr>
+                    `;
+                });
+                answersHtml += `</table>`;
+            }
+
+            const docContent = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>260 Câu Viết Lại Câu - Học Viện Minh Châu</title>
+                    <style>
+                        body { font-family: "Times New Roman", serif; color: #000; }
+                        @page { size: A4; margin: 1.8cm 1.5cm; }
+                        .page-break { page-break-before: always; }
+                    </style>
+                </head>
+                <body>
+                    <div style="text-align:center; margin-bottom:20px; border-bottom:3px double #3730a3; padding-bottom:12px;">
+                        <p style="margin:0; font-size:12pt; font-weight:bold; color:#3730a3; text-transform:uppercase;">HỌC VIỆN MINH CHÂU – HOTLINE: 0976.311.398</p>
+                        <p style="margin:4px 0 0 0; font-size:13pt; font-weight:bold; color:#334155;">BỘ ĐỀ ÔN THI TUYỂN SINH VÀO LỚP 10 – HẢI PHÒNG</p>
+                        <h1 style="margin:6px 0; font-size:18pt; color:#3730a3; text-transform:uppercase;">CHUYÊN ĐỀ VIẾT LẠI CÂU (SENTENCE TRANSFORMATION)</h1>
+                        <p style="margin:0; font-size:12pt; font-style:italic;">Trọn bộ 26 đề (260 câu tự luận kèm Đáp án & Giải thích chi tiết)</p>
+                    </div>
+                    ${questionsHtml}
+                    <div class="page-break"></div>
+                    <div style="text-align:center; margin-bottom:16px; border-bottom:2px solid #047857; padding-bottom:8px;">
+                        <h1 style="margin:0; font-size:16pt; color:#047857; text-transform:uppercase;">ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (26 ĐỀ - 260 CÂU)</h1>
+                    </div>
+                    ${answersHtml}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '260_cau_viet_lai_cau_Hoc_Vien_Minh_Chau.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
